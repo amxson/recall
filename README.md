@@ -4,7 +4,7 @@ Local-first hybrid search for pages you have read. Save a documentation page or 
 
 No server, no account, and no page content leaving the browser. The search engine is written in Rust, compiled to WebAssembly, and paired with local embeddings in an MV3 extension and a browser demo.
 
-[Try Recall in your browser](https://recall.amarasfaw.com/)
+[Add to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj) · [Try Recall in your browser](https://recall.amarasfaw.com/)
 
 ![Recall live Rust/WASM hybrid search demo](docs/screenshots/recall-search.png)
 
@@ -53,7 +53,11 @@ Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,8
 - **Key surprise:** Fixed-size 140w chunking beat heading-aware (`MRR 0.970` vs `0.937`) because FastAPI docs contain many 1–2 sentence sub-sections that starve MiniLM of context; heading-aware trades ~0.03 MRR for cleaner jump-back section titles.
 - See [docs/benchmarks.md](docs/benchmarks.md) for per-category scores, concrete failure cases (including queries where Hybrid lost to BM25 or Vector), and raw JSON artifacts.
 
-## Installing the Unpacked Chrome Extension
+## Install Recall
+
+[Add Recall to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj). Open a documentation page or article, then click the Recall icon or press `Alt+K`. Select **Save this page** to start building your local index.
+
+### Load an unpacked build for development
 
 ```bash
 cd extension

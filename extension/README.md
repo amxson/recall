@@ -2,6 +2,10 @@
 
 Local-first hybrid search extension for saving and recalling passages from documentation pages and articles you have read.
 
+## Install from the Chrome Web Store
+
+[Add Recall to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj), then open a documentation page or article and choose **Save this page** from the Recall popup.
+
 ## Architecture
 
 ```text

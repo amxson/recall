@@ -6,6 +6,7 @@ import type { SearchHit, SearchMode } from "./types";
 type ActiveTab = "playground" | "benchmarks";
 
 const REPO_URL = "https://github.com/amxson/recall";
+const CHROME_WEB_STORE_URL = "https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj";
 
 export default function App() {
   const [tab, setTab] = useState<ActiveTab>(() =>
@@ -125,12 +126,12 @@ export default function App() {
               GitHub ↗
             </a>
             <a
-              href={`${REPO_URL}/blob/main/extension/README.md`}
+              href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noreferrer"
               className="link-btn primary"
             >
-              Chrome Extension ↗
+              Add to Chrome ↗
             </a>
           </div>
         </div>
