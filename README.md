@@ -4,6 +4,8 @@ Local-first hybrid search for pages you have read. Save a documentation page or 
 
 No server, no account, and no page content leaving the browser. The search engine is written in Rust, compiled to WebAssembly, and paired with local embeddings in an MV3 extension and a browser demo.
 
+[Try Recall in your browser](https://recall.amarasfaw.com/)
+
 ![Recall live Rust/WASM hybrid search demo](docs/screenshots/recall-search.png)
 
 ![Recall reproducible retrieval benchmarks and failure analysis](docs/screenshots/recall-benchmarks.png)
