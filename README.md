@@ -57,6 +57,8 @@ Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,8
 
 [Add Recall to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj). Open a documentation page or article, then click the Recall icon or press `Alt+K`. Select **Save this page** to start building your local index.
 
+Recall indexes the page in a background worker, so you can keep searching pages you've already saved or close the popup while it runs. Recall saves the new page's text first, making it available in **Keyword** search while it computes embeddings. The page becomes available in **Semantic** search once its embeddings are saved.
+
 ### Load an unpacked build for development
 
 ```bash
