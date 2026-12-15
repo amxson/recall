@@ -4,7 +4,7 @@ Local-first hybrid search extension for saving and recalling passages from docum
 
 ## Install from the Chrome Web Store
 
-[Add Recall to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj), then open a documentation page or article and choose **Save this page** from the Recall popup.
+[Add Recall to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj), then open a documentation page or article and choose **Save this page** from the Recall popup. Search for a word or concept from the page, then select a result to jump back to the passage. See the [walkthrough with screenshots](../README.md#save-search-and-jump-back).
 
 ## Architecture
 
@@ -61,6 +61,6 @@ To install locally in Chrome:
 
 ## Known v0.1 Limitations
 
-- Click-to-save only; does not automatically index pages in the background.
+- Saving starts when you click **Save this page**. Indexing then runs in the background, and you can keep searching while it completes.
 - Best suited for readable documentation pages and articles. PDFs, login-walled web apps, and canvas-rendered SPAs are out of scope for v0.1.
 - First-time semantic indexing downloads `~22.6 MB` of quantized MiniLM weights (cached locally thereafter); **Keyword** mode works immediately with zero model load.
