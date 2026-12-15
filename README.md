@@ -2,13 +2,13 @@
 
 Local-first hybrid search for pages you have read. Save a documentation page or article in Chrome, search it later from memory using keywords or rough concepts, and jump straight back to the highlighted passage on the original page.
 
-No server, no account, and no page content leaving the browser. The search engine is written in Rust, compiled to WebAssembly, and paired with local embeddings in an MV3 extension and a browser demo.
+Recall runs locally and needs no account. The Chrome extension saves pages you choose. The browser demo runs the same Rust/WASM search engine on a built-in FastAPI collection.
 
-[Add to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj) · [Try Recall in your browser](https://recall.amarasfaw.com/)
+[Add to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj) · [Try the FastAPI search demo](https://recall.amarasfaw.com/)
 
-![Recall live Rust/WASM hybrid search demo](docs/screenshots/recall-search.png)
+![Recall browser demo with hybrid search results for FastAPI Background Tasks](docs/screenshots/recall-search.png)
 
-![Recall reproducible retrieval benchmarks and failure analysis](docs/screenshots/recall-benchmarks.png)
+*The browser demo searches 40 pre-indexed FastAPI tutorial pages. Try a preset or enter your own query, compare BM25, Vector, and Hybrid, and open the matching passage. Use the Chrome extension to save pages from your own browsing.*
 
 ## Why
 
@@ -35,6 +35,10 @@ web/             # Public zero-install demo with pre-indexed corpus and benchmar
 
 ## Benchmarks
 
+![Recall benchmark view with retrieval quality, search latency, and failure analysis](docs/screenshots/recall-benchmarks.png)
+
+*The benchmark view compares retrieval methods and chunking strategies on the same 50 queries. The latency columns measure retrieval, and query embedding time is tracked separately in the demo.*
+
 Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13):
 
 | Method | Chunker (chunks) | R@1 | R@5 | MRR@10 | NDCG@10 | p50 (ms) | p95 (ms) |
@@ -53,11 +57,17 @@ Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,8
 - **Key surprise:** Fixed-size 140w chunking beat heading-aware (`MRR 0.970` vs `0.937`) because FastAPI docs contain many 1–2 sentence sub-sections that starve MiniLM of context; heading-aware trades ~0.03 MRR for cleaner jump-back section titles.
 - See [docs/benchmarks.md](docs/benchmarks.md) for per-category scores, concrete failure cases (including queries where Hybrid lost to BM25 or Vector), and raw JSON artifacts.
 
-## Install Recall
+## Save, search, and jump back
 
-[Add Recall to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj). Open a documentation page or article, then click the Recall icon or press `Alt+K`. Select **Save this page** to start building your local index.
+1. [Add Recall to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj), then open [FastAPI’s Background Tasks guide](https://fastapi.tiangolo.com/tutorial/background-tasks/). Open Recall from the toolbar or press `Alt+K`. Select **Save this page**.
+2. Open the popup later and search for `BackgroundTasks` in **Keyword** mode or try `send email after returning a response` in **Hybrid** mode.
+3. Choose a result to reopen the original page at the matching passage. Chrome highlights the passage when it can match the saved text.
 
-Recall indexes the page in a background worker, so you can keep searching pages you've already saved or close the popup while it runs. Recall saves the new page's text first, making it available in **Keyword** search while it computes embeddings. The page becomes available in **Semantic** search once its embeddings are saved.
+You can close the popup or search other saved pages while indexing runs. The new page becomes searchable in **Keyword** mode once its text is saved. Its embeddings become available to **Semantic** and **Hybrid** after processing.
+
+![Recall popup showing Keyword results while the semantic model downloads](docs/screenshots/recall-chrome-popup.jpg)
+
+*The published Chrome extension can return keyword matches while the first-time model download is still running.*
 
 ### Load an unpacked build for development
 
