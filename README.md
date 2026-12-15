@@ -65,6 +65,10 @@ Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,8
 
 You can close the popup or search other saved pages while indexing runs. The new page becomes searchable in **Keyword** mode once its text is saved. Its embeddings become available to **Semantic** and **Hybrid** after processing.
 
+![Recall popup showing Keyword results while the semantic model downloads](docs/screenshots/recall-chrome-popup.jpg)
+
+*The published Chrome extension can return keyword matches while the first-time model download is still running.*
+
 ### Load an unpacked build for development
 
 ```bash
