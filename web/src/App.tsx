@@ -117,7 +117,7 @@ export default function App() {
               <span className="version-tag">Rust → WASM · v0.1</span>
             </div>
             <p className="brand-sub">
-              Local-first hybrid search (BM25 + L2 cosine + RRF k=60) running completely in your browser.
+              Search a built-in collection of 40 FastAPI docs. Add Recall to Chrome to save and search your own pages.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export default function App() {
             className={tab === "playground" ? "nav-tab active" : "nav-tab"}
             onClick={() => switchTab("playground")}
           >
-            Live WASM Search
+            FastAPI Search Demo
           </button>
           <button
             type="button"
