@@ -30,11 +30,14 @@ All evaluation queries in `eval/queries.jsonl` must be authored **before** tunin
 
 ## Held-Out Real-User Query Set (`eval/queries.heldout.jsonl`)
 
-Because author-written queries can saturate recall on a 40-doc corpus, `eval/queries.heldout.jsonl` adds 40 external questions taken verbatim from `fastapi/fastapi` GitHub Discussions (`Questions` category):
+The author-written queries can saturate recall on a 40-doc corpus, so `eval/queries.heldout.jsonl` adds 40 question titles taken verbatim from `fastapi/fastapi` GitHub Discussions (`Questions` category).
 
-- **Selection rule:** Fetch discussions ordered by `CREATED_AT DESC` via `gh api graphql`, walk titles strictly in date order starting from `2026-12-21`, keep only questions whose primary topic is clearly covered by one of the 40 tutorial docs in `eval/corpus_manifest.json`, and stop at 40 (`2026-12-21` back to `2026-06-08`).
-- **No score-based filtering:** Titles are kept verbatim with their original GitHub Discussion URLs (`discussion_url`) and are never dropped or reworded based on retrieval results.
-- **Mapping review:** Every query-to-doc mapping is listed in `eval/heldout_mapping_review.csv` (`title,url,expected_doc,reason`) for manual author review before running the held-out benchmark.
+- **Selection:** Titles were read newest first, from `2026-12-21` back to `2026-06-08`, keeping those that one of the 40 tutorial pages clearly covers and stopping at 40. That range holds 190 questions. Most skipped ones are about topics outside the corpus, such as dependencies and WebSockets, but "clearly covers" was a judgment call and it favors titles that name the feature. Expect harder results on a random sample.
+- **Labels:** The question-to-page mapping was made with an AI assistant. A second AI-assisted pass mapped every title again without seeing the first answers or any search results, and three mappings changed:
+  - [#16794](https://github.com/fastapi/fastapi/discussions/16794): `request-forms-and-files` to `request-form-models`, which has the section on form models with files.
+  - [#16382](https://github.com/fastapi/fastapi/discussions/16382): `response-model` to `stream-json-lines` or `server-sent-events`, the two pages the title names.
+  - [#16169](https://github.com/fastapi/fastapi/discussions/16169): `response-model` to `extra-models`, which has the section on `Union` in `response_model`.
+- **Order of work:** The mappings in `eval/heldout_mapping_review.csv` were committed before the benchmark was first run on this set.
 
 Run either query set with `--queries`:
 
