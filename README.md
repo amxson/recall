@@ -2,11 +2,13 @@
 
 Local-first hybrid search for pages you have read. Save a documentation page or article in Chrome, search it later from memory using keywords or rough concepts, and jump straight back to the highlighted passage on the original page.
 
-No server, no account, and no page content leaving the browser. The search engine is written in Rust, compiled to WebAssembly, and paired with local embeddings in an MV3 extension and a browser demo.
+Recall runs locally and needs no account. The Chrome extension saves pages you choose. The browser demo runs the same Rust/WASM search engine on a built-in FastAPI collection.
 
-![Recall live Rust/WASM hybrid search demo](docs/screenshots/recall-search.png)
+[Add to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj) · [Try the FastAPI search demo](https://recall.amarasfaw.com/)
 
-![Recall reproducible retrieval benchmarks and failure analysis](docs/screenshots/recall-benchmarks.png)
+![Recall browser demo with hybrid search results for FastAPI Background Tasks](docs/screenshots/recall-search.png)
+
+*The browser demo searches 40 pre-indexed FastAPI tutorial pages. Try a preset or enter your own query, compare BM25, Vector, and Hybrid, and open the matching passage. Use the Chrome extension to save pages from your own browsing.*
 
 ## Why
 
@@ -26,7 +28,7 @@ crates/
   recall-core/   # Tokenizer, chunkers, BM25, cosine vector store, RRF fusion, snapshots
   recall-cli/    # Native terminal indexer and search runner for local testing & eval
   recall-wasm/   # wasm-bindgen bindings compiled via wasm-pack for Chrome & web demo
-eval/            # Frozen docs corpus manifest, hand-written queries, and benchmark runner
+eval/            # Frozen docs corpus manifest, queries, and benchmark runner
 extension/       # Chrome MV3 extension (activeTab save, offscreen WASM + embeddings, IndexedDB)
 web/             # Public zero-install demo with pre-indexed corpus and benchmark views
 ```
@@ -35,7 +37,11 @@ web/             # Public zero-install demo with pre-indexed corpus and benchmar
 
 ## Benchmarks
 
-Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13). I wrote the original 50 queries myself before running the benchmark; a separate held-out set of 40 real user questions from `fastapi/fastapi` GitHub Discussions ([eval/queries.heldout.jsonl](eval/queries.heldout.jsonl)) is tracked separately and will be reported alongside this table once the query-to-doc mapping review is finalized:
+![Recall benchmark view with retrieval quality, search latency, and failure analysis](docs/screenshots/recall-benchmarks.png)
+
+*The benchmark view compares retrieval methods and chunking strategies on the same 50 queries. The latency columns measure retrieval, and query embedding time is tracked separately in the demo.*
+
+Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13). These queries were written for this project, so they are easier than questions from strangers. The [held-out set](#held-out-questions) below is the harder test.
 
 | Method | Chunker (chunks) | R@1 | R@5 | MRR@10 | NDCG@10 | p50 (ms) | p95 (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -53,7 +59,40 @@ Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,8
 - **Key surprise:** Fixed-size 140w chunking beat heading-aware (`MRR 0.970` vs `0.937`) because FastAPI docs contain many 1–2 sentence sub-sections that starve MiniLM of context; heading-aware trades ~0.03 MRR for cleaner jump-back section titles.
 - See [docs/benchmarks.md](docs/benchmarks.md) for per-category scores, concrete failure cases (including queries where Hybrid lost to BM25 or Vector), and raw JSON artifacts.
 
-## Installing the Unpacked Chrome Extension
+### Held-out questions
+
+I also ran 40 question titles from `fastapi/fastapi` GitHub Discussions, taken verbatim. Nothing was tuned after seeing these results.
+
+| Method | Chunker (chunks) | R@1 | R@5 | MRR@10 | NDCG@10 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BM25 | Fixed (298) | 77.5% | 97.5% | 0.849 | 0.881 |
+| Vector | Fixed (298) | 47.5% | 90.0% | 0.648 | 0.718 |
+| Hybrid (RRF) | Fixed (298) | 62.5% | 97.5% | 0.778 | 0.835 |
+| BM25 | Heading (430) | 65.0% | 97.5% | 0.768 | 0.816 |
+| Vector | Heading (430) | 62.5% | 82.5% | 0.726 | 0.781 |
+| Hybrid (RRF) | Heading (430) | 62.5% | 92.5% | 0.751 | 0.813 |
+| BM25 | Sentence (690) | 67.5% | 97.5% | 0.798 | 0.838 |
+| Vector | Sentence (690) | 55.0% | 85.0% | 0.694 | 0.757 |
+| Hybrid (RRF) | Sentence (690) | 72.5% | 92.5% | 0.818 | 0.863 |
+
+- Scores drop on real questions. Hybrid with fixed chunks goes from 94.0% to 62.5% R@1.
+- Hybrid does not clearly beat BM25 here. With heading chunks, which the demo uses, BM25 gets 65.0% R@1 and hybrid 62.5%. Many of these titles name the exact API, which suits keyword search.
+- With 40 questions, one answer moves R@1 by 2.5 points, so small gaps between rows mean little.
+- The question-to-page labels were made and rechecked with an AI assistant, not by hand. [eval/README.md](eval/README.md#held-out-real-user-query-set-evalqueriesheldoutjsonl) explains how questions were picked and which labels changed.
+
+## Save, search, and jump back
+
+1. [Add Recall to Chrome](https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj), then open [FastAPI’s Background Tasks guide](https://fastapi.tiangolo.com/tutorial/background-tasks/). Open Recall from the toolbar or press `Alt+K`. Select **Save this page**.
+2. Open the popup later and search for `BackgroundTasks` in **Keyword** mode or try `send email after returning a response` in **Hybrid** mode.
+3. Choose a result to reopen the original page at the matching passage. Chrome highlights the passage when it can match the saved text.
+
+You can close the popup or search other saved pages while indexing runs. The new page becomes searchable in **Keyword** mode once its text is saved. Its embeddings become available to **Semantic** and **Hybrid** after processing.
+
+![Recall popup showing Keyword results while the semantic model downloads](docs/screenshots/recall-chrome-popup.jpg)
+
+*The published Chrome extension can return keyword matches while the first-time model download is still running.*
+
+### Load an unpacked build for development
 
 ```bash
 cd extension

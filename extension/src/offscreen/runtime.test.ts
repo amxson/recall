@@ -21,7 +21,7 @@ function stubVector(text: string): Float32Array {
   return new Float32Array([v0 / norm, v1 / norm, v2 / norm]);
 }
 
-function createMemoryRuntime() {
+function createMemoryRuntime(beforeEmbedBatch?: (texts: string[]) => Promise<void>) {
   let saved: StoredSnapshot | null = null;
   let embedCalls = 0;
 
@@ -47,6 +47,7 @@ function createMemoryRuntime() {
       return stubVector(text);
     },
     embedBatch: async (texts) => {
+      await beforeEmbedBatch?.(texts);
       const flat = new Float32Array(texts.length * 3);
       texts.forEach((t, idx) => flat.set(stubVector(t), idx * 3));
       return { flat, dim: 3, elapsedMs: 4.2 };
@@ -143,6 +144,63 @@ describe("OffscreenRuntime", () => {
     expect(getSaved()?.meta.documentCount).toBe(0);
 
     runtime.dispose();
+  });
+
+  it("keeps saved pages searchable during indexing and adds the new page to semantic search", async () => {
+    let notifyEmbeddingStarted!: () => void;
+    const embeddingStarted = new Promise<void>((resolve) => {
+      notifyEmbeddingStarted = resolve;
+    });
+    let finishEmbedding!: () => void;
+    const embeddingGate = new Promise<void>((resolve) => {
+      finishEmbedding = resolve;
+    });
+    const { runtime } = createMemoryRuntime(async (texts) => {
+      if (texts.some((text) => text.includes("CORS"))) {
+        notifyEmbeddingStarted();
+        await embeddingGate;
+      }
+    });
+
+    const savedUrl = "https://example.com/notifications";
+    const newUrl = "https://example.com/cors";
+    let backgroundSave: ReturnType<typeof runtime.indexPage> | undefined;
+    try {
+      await runtime.indexPage({
+        url: savedUrl,
+        title: "Notifications",
+        markdown: "# Notifications\n\nSend an email after returning a response.",
+      });
+      backgroundSave = runtime.indexPage({
+        url: newUrl,
+        title: "CORS Guide",
+        markdown: "# CORS Guide\n\nConfigure which origins can call your API.",
+      });
+      const firstEvent = await Promise.race([
+        embeddingStarted.then(() => "embedding started"),
+        backgroundSave.then(() => "save finished"),
+      ]);
+      expect(firstEvent).toBe("embedding started");
+
+      const savedResults = await runtime.search("email", "keyword", 3);
+      expect(savedResults.results.map((result) => result.doc_id)).toEqual([savedUrl]);
+      const keywordResults = await runtime.search("CORS", "keyword", 3);
+      expect(keywordResults.results.map((result) => result.doc_id)).toEqual([newUrl]);
+      const pendingSemanticResults = await runtime.search("CORS", "semantic", 3);
+      expect(pendingSemanticResults.results.map((result) => result.doc_id)).toEqual([savedUrl]);
+
+      finishEmbedding();
+      await expect(backgroundSave).resolves.toMatchObject({
+        doc_id: newUrl,
+        embeddings_status: "ready",
+      });
+      const semanticResults = await runtime.search("CORS", "semantic", 1);
+      expect(semanticResults.results.map((result) => result.doc_id)).toEqual([newUrl]);
+    } finally {
+      finishEmbedding();
+      await backgroundSave?.catch(() => undefined);
+      runtime.dispose();
+    }
   });
 
   it("rehydrates persisted state in a fresh runtime instance", async () => {

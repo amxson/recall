@@ -6,6 +6,7 @@ import type { SearchHit, SearchMode } from "./types";
 type ActiveTab = "playground" | "benchmarks";
 
 const REPO_URL = "https://github.com/amxson/recall";
+const CHROME_WEB_STORE_URL = "https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj";
 
 interface PresetPreview {
   id: string;
@@ -181,7 +182,7 @@ export default function App() {
               <span className="version-tag">Rust → WASM · v0.1</span>
             </div>
             <p className="brand-sub">
-              Local-first hybrid search (BM25 + L2 cosine + RRF k=60) running completely in your browser.
+              Search a built-in collection of 40 FastAPI docs. Add Recall to Chrome to save and search your own pages.
             </p>
           </div>
 
@@ -190,12 +191,12 @@ export default function App() {
               GitHub ↗
             </a>
             <a
-              href={`${REPO_URL}/blob/main/extension/README.md`}
+              href={CHROME_WEB_STORE_URL}
               target="_blank"
               rel="noreferrer"
               className="link-btn primary"
             >
-              Chrome Extension ↗
+              Add to Chrome ↗
             </a>
           </div>
         </div>
@@ -206,7 +207,7 @@ export default function App() {
             className={tab === "playground" ? "nav-tab active" : "nav-tab"}
             onClick={() => switchTab("playground")}
           >
-            Live WASM Search
+            FastAPI Search Demo
           </button>
           <button
             type="button"
