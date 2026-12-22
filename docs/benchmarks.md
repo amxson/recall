@@ -2,6 +2,8 @@
 
 All retrieval accuracy numbers below were measured against a frozen snapshot of the FastAPI tutorial documentation using 50 queries authored and committed (`eval/queries.jsonl`) **before** writing or running the benchmark harness (`eval/run_benchmark.mjs`). No tokenizer rules, chunk sizes, or RRF constants were tuned after seeing results.
 
+A second run on 40 question titles from GitHub Discussions scores lower, and hybrid does not clearly beat BM25 there. See [Held-out questions](../README.md#held-out-questions) and the [raw output](../eval/results/benchmark_results.heldout.json).
+
 ## Test Environment & Corpus
 
 - **Corpus:** `fastapi/fastapi` `docs/en/docs/tutorial/*.md`, pinned at `v0.165.0` (`05e6df7e906c3decba377c37548019973f40bf15`) — **40 pages, 32,824 words**

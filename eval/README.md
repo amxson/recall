@@ -1,6 +1,6 @@
 # Recall Evaluation Protocol
 
-This directory holds the frozen corpus definition, hand-written evaluation queries, and benchmark scripts used to measure keyword (BM25), semantic (vector cosine), and hybrid (RRF) retrieval across chunking strategies.
+This directory holds the frozen corpus definition, evaluation queries, and benchmark scripts used to measure keyword (BM25), semantic (vector cosine), and hybrid (RRF) retrieval across chunking strategies.
 
 ## Frozen Corpus
 
