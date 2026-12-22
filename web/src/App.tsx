@@ -161,11 +161,6 @@ export default function App() {
     [visiblePresets, query]
   );
 
-  const triggerImmediateSearch = () => {
-    if (!handle || !query.trim()) return;
-    setQuery((current) => current.trim());
-  };
-
   const switchTab = (next: ActiveTab) => {
     setTab(next);
     window.history.replaceState(null, "", next === "benchmarks" ? "#benchmarks" : "#search");
@@ -250,13 +245,7 @@ export default function App() {
         {tab === "playground" && (
           <section className="playground">
             <div className="search-card">
-              <form
-                className="input-row"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  triggerImmediateSearch();
-                }}
-              >
+              <div className="input-row">
                 <input
                   type="search"
                   className="search-input"
@@ -265,13 +254,6 @@ export default function App() {
                   placeholder="Search FastAPI docs from memory (e.g. run cleanup work after returning response)…"
                   aria-label="Search FastAPI documentation"
                 />
-                <button
-                  type="submit"
-                  className="search-submit"
-                  disabled={!handle || searching}
-                >
-                  {handle ? "Search" : "Loading…"}
-                </button>
                 <div className="mode-switch" role="group" aria-label="Retrieval mode">
                   {(["hybrid", "keyword", "semantic"] as SearchMode[]).map((m) => (
                     <button
@@ -284,7 +266,7 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-              </form>
+              </div>
 
               <div className="preset-strip">
                 <span className="preset-label">Try a memory query:</span>

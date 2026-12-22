@@ -211,27 +211,6 @@ code {
   transition: width 0.16s ease-out;
 }
 
-.search-submit {
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  padding: 9px 15px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.search-submit:hover:not(:disabled) {
-  background: #2b2a26;
-}
-
-.search-submit:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .chip:disabled {
   opacity: 0.55;
   cursor: not-allowed;
