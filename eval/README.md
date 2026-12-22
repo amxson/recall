@@ -27,3 +27,20 @@ All evaluation queries in `eval/queries.jsonl` must be authored **before** tunin
    - `hard`: subtle edge cases or topics split across multiple pages
 2. Each query specifies `expected_docs` (one or more `doc_id` values from `corpus_manifest.json`) and optional `expected_heading` / `evidence_phrase` to verify passage-level recall.
 3. Never delete queries that perform poorly—document misses in the failure analysis.
+
+## Held-Out Real-User Query Set (`eval/queries.heldout.jsonl`)
+
+Because author-written queries can saturate recall on a 40-doc corpus, `eval/queries.heldout.jsonl` adds 40 external questions taken verbatim from `fastapi/fastapi` GitHub Discussions (`Questions` category):
+
+- **Selection rule:** Fetch discussions ordered by `CREATED_AT DESC` via `gh api graphql`, walk titles strictly in date order starting from `2026-12-21`, keep only questions whose primary topic is clearly covered by one of the 40 tutorial docs in `eval/corpus_manifest.json`, and stop at 40 (`2026-12-21` back to `2026-06-08`).
+- **No score-based filtering:** Titles are kept verbatim with their original GitHub Discussion URLs (`discussion_url`) and are never dropped or reworded based on retrieval results.
+- **Mapping review:** Every query-to-doc mapping is listed in `eval/heldout_mapping_review.csv` (`title,url,expected_doc,reason`) for manual author review before running the held-out benchmark.
+
+Run either query set with `--queries`:
+
+```bash
+node eval/run_benchmark.mjs --queries eval/queries.jsonl
+node eval/run_benchmark.mjs --queries eval/queries.heldout.jsonl
+```
+
+Results are written to `eval/results/benchmark_results.<setname>.json`.

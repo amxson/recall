@@ -33,7 +33,7 @@ web/             # Public zero-install demo with pre-indexed corpus and benchmar
 
 ## Benchmarks
 
-Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13):
+Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13). I wrote the original 50 queries myself before running the benchmark; a separate held-out set of 40 real user questions from `fastapi/fastapi` GitHub Discussions ([eval/queries.heldout.jsonl](eval/queries.heldout.jsonl)) is tracked separately and will be reported alongside this table once the query-to-doc mapping review is finalized:
 
 | Method | Chunker (chunks) | R@1 | R@5 | MRR@10 | NDCG@10 | p50 (ms) | p95 (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -6,12 +6,12 @@
  * 40-doc FastAPI v0.165.0 corpus and 50 hand-written queries in eval/queries.jsonl.
  *
  * Usage:
- *   node eval/run_benchmark.mjs
+ *   node eval/run_benchmark.mjs [--queries eval/queries.jsonl]
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus, platform, arch } from "node:os";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -68,12 +68,29 @@ function round(n, digits = 4) {
   return Math.round(n * factor) / factor;
 }
 
+function parseArgs(argv) {
+  let queriesPath = resolve(__dirname, "queries.jsonl");
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--queries" && argv[i + 1]) {
+      queriesPath = resolve(process.cwd(), argv[i + 1]);
+      i++;
+    } else if (argv[i].startsWith("--queries=")) {
+      queriesPath = resolve(process.cwd(), argv[i].slice("--queries=".length));
+    }
+  }
+  const stem = basename(queriesPath).replace(/\.jsonl$/i, "");
+  const setName = stem.startsWith("queries.") ? stem.slice("queries.".length) : stem;
+  const isDefaultSet = resolve(queriesPath) === resolve(__dirname, "queries.jsonl");
+  return { queriesPath, setName, isDefaultSet };
+}
+
 async function main() {
+  const { queriesPath, setName, isDefaultSet } = parseArgs(process.argv.slice(2));
   const wasmBytes = readFileSync(resolve(extDir, "src", "wasm", "recall_wasm_bg.wasm"));
   initSync({ module: wasmBytes });
 
   const manifest = JSON.parse(readFileSync(resolve(__dirname, "corpus_manifest.json"), "utf8"));
-  const queries = readFileSync(resolve(__dirname, "queries.jsonl"), "utf8")
+  const queries = readFileSync(queriesPath, "utf8")
     .split(/\r?\n/)
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line));
@@ -138,7 +155,7 @@ async function main() {
       `Indexed ${stats.document_count} docs -> ${totalChunks} chunks in ${(indexBuildMs / 1000).toFixed(1)}s`
     );
 
-    if (strategy === "heading") {
+    if (strategy === "heading" && isDefaultSet) {
       // Save pre-indexed heading snapshot + sample preset query vectors for the public web demo
       const snapshotJson = index.to_json();
       writeFileSync(resolve(cacheDir, "fastapi-heading-snapshot.json"), snapshotJson, "utf8");
@@ -222,10 +239,11 @@ async function main() {
       }
 
       const avg = (fn) => perQuery.reduce((acc, r) => acc + fn(r), 0) / perQuery.length;
-      const categories = ["exact", "conceptual", "mixed", "hard"];
+      const categories = [...new Set(queries.map((q) => q.category))];
       const byCategory = {};
       for (const cat of categories) {
         const subset = perQuery.filter((r) => r.category === cat);
+        if (subset.length === 0) continue;
         byCategory[cat] = {
           count: subset.length,
           recall_at_1: round(subset.reduce((a, r) => a + (r.hit_at_1 ? 1 : 0), 0) / subset.length),
@@ -338,13 +356,14 @@ async function main() {
       total_words: manifest.total_words,
     },
     queries: {
+      set: setName,
       count: queries.length,
-      categories: {
-        exact: queries.filter((q) => q.category === "exact").length,
-        conceptual: queries.filter((q) => q.category === "conceptual").length,
-        mixed: queries.filter((q) => q.category === "mixed").length,
-        hard: queries.filter((q) => q.category === "hard").length,
-      },
+      categories: Object.fromEntries(
+        [...new Set(queries.map((q) => q.category))].map((cat) => [
+          cat,
+          queries.filter((q) => q.category === cat).length,
+        ])
+      ),
     },
     environment: {
       model: MODEL_ID,
@@ -362,9 +381,13 @@ async function main() {
     runs,
   };
 
-  const outPath = resolve(resultsDir, "benchmark_results.json");
-  writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
-  console.log(`\nWrote benchmark results -> ${outPath}`);
+  const setOutPath = resolve(resultsDir, `benchmark_results.${setName}.json`);
+  writeFileSync(setOutPath, JSON.stringify(output, null, 2) + "\n", "utf8");
+  console.log(`\nWrote benchmark results -> ${setOutPath}`);
+  if (isDefaultSet) {
+    const legacyOutPath = resolve(resultsDir, "benchmark_results.json");
+    writeFileSync(legacyOutPath, JSON.stringify(output, null, 2) + "\n", "utf8");
+  }
 }
 
 main().catch((err) => {
