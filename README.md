@@ -31,6 +31,8 @@ extension/       # Chrome MV3 extension (activeTab save, offscreen WASM + embedd
 web/             # Public zero-install demo with pre-indexed corpus and benchmark views
 ```
 
+`web/src/wasm/` holds a committed `wasm-pack` build so the web demo deploys without a Rust toolchain.
+
 ## Benchmarks
 
 Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13). I wrote the original 50 queries myself before running the benchmark; a separate held-out set of 40 real user questions from `fastapi/fastapi` GitHub Discussions ([eval/queries.heldout.jsonl](eval/queries.heldout.jsonl)) is tracked separately and will be reported alongside this table once the query-to-doc mapping review is finalized:
@@ -89,3 +91,4 @@ cd web && npm ci --ignore-scripts && npm run dev
 - Click-to-save only (`activeTab`); does not passively scrape browsing history.
 - Focused on readable documentation pages and articles; PDFs, login-walled apps, and heavy canvas SPAs are out of scope for v0.1.
 - Brute-force cosine targets personal reading scale (up to ~10k–20k passages), not web-scale corpora.
+- **Next:** int8 vector quantization and an optional HNSW index above ~20k passages.
