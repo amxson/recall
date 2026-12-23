@@ -262,7 +262,7 @@ export default function App() {
                       className={mode === m ? "mode-pill active" : "mode-pill"}
                       onClick={() => setMode(m)}
                     >
-                      {m === "hybrid" ? "Hybrid (RRF)" : m === "keyword" ? "BM25" : "Vector"}
+                      {m === "hybrid" ? "Hybrid" : m === "keyword" ? "BM25" : "Vector"}
                     </button>
                   ))}
                 </div>
@@ -351,7 +351,7 @@ export default function App() {
                         )}
                         <span className="pill score">
                           {mode === "hybrid"
-                            ? `RRF ${hit.score.toFixed(4)}`
+                            ? `Hybrid ${hit.score.toFixed(3)}`
                             : hit.score.toFixed(3)}
                         </span>
                       </div>
@@ -488,7 +488,7 @@ export default function App() {
                       <th>Passages</th>
                       <th className="num">BM25</th>
                       <th className="num">Cosine 384d</th>
-                      <th className="num">Hybrid RRF</th>
+                      <th className="num">Hybrid</th>
                     </tr>
                   </thead>
                   <tbody>

@@ -1,4 +1,4 @@
-use recall_core::{chunk_document, ChunkingStrategy, RecallIndex, DEFAULT_RRF_K};
+use recall_core::{chunk_document, ChunkingStrategy, RecallIndex};
 
 const SAMPLE_BACKGROUND_TASKS: &str = "\
 # Background Tasks
@@ -111,25 +111,25 @@ fn end_to_end_chunk_index_search_and_snapshot_roundtrip() {
     assert!(index.stats().chunk_count >= 7);
     assert_eq!(index.stats().chunk_count, index.stats().vector_count);
 
-    // Pure conceptual query with zero lexical overlap still succeeds via hybrid RRF
+    // Pure conceptual query with zero lexical overlap still succeeds via hybrid search
     let conceptual_hits = index
         .search_hybrid(
             "dispatch async work once reply finishes",
             &unit_vec([0.95, 0.0, 0.0, 0.0]),
             3,
-            Some(DEFAULT_RRF_K),
+            None,
         )
         .unwrap();
     assert_eq!(conceptual_hits[0].doc_id, "background-tasks");
     assert!(conceptual_hits[0].vector_rank.is_some());
 
-    // Orthogonal vector should not receive a positive RRF vector rank boost
+    // Orthogonal vector should not receive a vector rank
     let stray_token_hits = index
         .search_hybrid(
             "dispatch async work once http reply finishes",
             &unit_vec([1.0, 0.0, 0.0, 0.0]),
             5,
-            Some(DEFAULT_RRF_K),
+            None,
         )
         .unwrap();
     let err_hit = stray_token_hits

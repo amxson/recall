@@ -263,7 +263,7 @@ export async function runDemoSearch(
   const raw =
     mode === "semantic"
       ? handle.index.search_semantic_json(queryVec, topK)
-      : handle.index.search_hybrid_json(trimmed, queryVec, topK, 60);
+      : handle.index.search_hybrid_json(trimmed, queryVec, topK);
   const searchMs = performance.now() - tSearch;
 
   return {

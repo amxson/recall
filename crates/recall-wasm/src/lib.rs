@@ -1,4 +1,4 @@
-use recall_core::{chunk_document, ChunkingStrategy, DraftChunk, RecallIndex};
+use recall_core::{chunk_document, passage_index_text, ChunkingStrategy, DraftChunk, RecallIndex};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -11,6 +11,18 @@ pub fn chunk_text_json(text: &str, strategy: &str) -> Result<String, JsValue> {
     let parsed = parse_strategy(strategy)?;
     let chunks = chunk_document(text, &parsed).map_err(to_js_error)?;
     serde_json::to_string(&chunks).map_err(to_js_error)
+}
+
+/// Returns the texts to embed for a page's chunks, in order, as a JSON array of strings.
+/// Uses the same title + heading + body layout that BM25 indexes.
+#[wasm_bindgen]
+pub fn embedding_texts_json(title: &str, chunks_json: &str) -> Result<String, JsValue> {
+    let chunks: Vec<DraftChunk> = serde_json::from_str(chunks_json).map_err(to_js_error)?;
+    let texts: Vec<String> = chunks
+        .iter()
+        .map(|chunk| passage_index_text(title, chunk.heading.as_deref(), &chunk.text))
+        .collect();
+    serde_json::to_string(&texts).map_err(to_js_error)
 }
 
 #[wasm_bindgen]
@@ -115,11 +127,26 @@ impl WasmRecallIndex {
         query: &str,
         query_embedding: &[f32],
         top_k: usize,
+        keyword_weight: Option<f32>,
+    ) -> Result<String, JsValue> {
+        let hits = self
+            .inner
+            .search_hybrid(query, query_embedding, top_k, keyword_weight)
+            .map_err(to_js_error)?;
+        serde_json::to_string(&hits).map_err(to_js_error)
+    }
+
+    /// Reciprocal Rank Fusion baseline, used by the benchmark.
+    pub fn search_rrf_json(
+        &self,
+        query: &str,
+        query_embedding: &[f32],
+        top_k: usize,
         rrf_k: Option<f32>,
     ) -> Result<String, JsValue> {
         let hits = self
             .inner
-            .search_hybrid(query, query_embedding, top_k, rrf_k)
+            .search_rrf(query, query_embedding, top_k, rrf_k)
             .map_err(to_js_error)?;
         serde_json::to_string(&hits).map_err(to_js_error)
     }

@@ -1,7 +1,8 @@
 /**
  * Reproducible retrieval evaluation harness for Recall.
  *
- * Evaluates BM25, brute-force cosine vector search, and Hybrid RRF (k=60)
+ * Evaluates BM25, brute-force cosine vector search, Reciprocal Rank Fusion (k=60),
+ * and the weighted score fusion that Recall ships as Hybrid,
  * across three chunking strategies (fixed, heading, sentence) on the frozen
  * 40-doc FastAPI v0.165.0 corpus and 50 hand-written queries in eval/queries.jsonl.
  *
@@ -21,14 +22,15 @@ const extDir = resolve(repoRoot, "extension");
 const { env, pipeline } = await import(
   pathToFileURL(resolve(extDir, "node_modules", "@huggingface", "transformers", "dist", "transformers.node.mjs")).href
 );
-const { initSync, WasmRecallIndex, chunk_text_json } = await import(
+const { initSync, WasmRecallIndex, chunk_text_json, embedding_texts_json } = await import(
   pathToFileURL(resolve(extDir, "src", "wasm", "recall_wasm.js")).href
 );
 
 const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
 const STRATEGIES = ["fixed", "heading", "sentence"];
-const METHODS = ["bm25", "vector", "hybrid"];
+const METHODS = ["bm25", "vector", "rrf", "hybrid"];
 const RRF_K = 60;
+const KEYWORD_WEIGHT = 0.5;
 
 function percentile(values, p) {
   const sorted = [...values].sort((a, b) => a - b);
@@ -136,7 +138,7 @@ async function main() {
       const doc = docs[dIdx];
       const chunksJson = chunk_text_json(doc.markdown, strategy);
       const chunks = JSON.parse(chunksJson);
-      const texts = chunks.map((c) => (c.heading ? `${c.heading}\n${c.text}` : c.text));
+      const texts = JSON.parse(embedding_texts_json(doc.title, chunksJson));
       const flat = new Float32Array(chunks.length * 384);
 
       for (let i = 0; i < texts.length; i += 16) {
@@ -188,7 +190,8 @@ async function main() {
       for (let w = 0; w < 5; w++) {
         if (method === "bm25") index.search_keyword_json(queries[w].query, 20);
         else if (method === "vector") index.search_semantic_json(queryVectors[w], 20);
-        else index.search_hybrid_json(queries[w].query, queryVectors[w], 20, RRF_K);
+        else if (method === "rrf") index.search_rrf_json(queries[w].query, queryVectors[w], 20, RRF_K);
+        else index.search_hybrid_json(queries[w].query, queryVectors[w], 20, KEYWORD_WEIGHT);
       }
 
       const latencies = [];
@@ -204,8 +207,10 @@ async function main() {
             raw = index.search_keyword_json(q.query, 25);
           } else if (method === "vector") {
             raw = index.search_semantic_json(queryVectors[qi], 25);
+          } else if (method === "rrf") {
+            raw = index.search_rrf_json(q.query, queryVectors[qi], 25, RRF_K);
           } else {
-            raw = index.search_hybrid_json(q.query, queryVectors[qi], 25, RRF_K);
+            raw = index.search_hybrid_json(q.query, queryVectors[qi], 25, KEYWORD_WEIGHT);
           }
           const elapsed = performance.now() - t0;
           latencies.push(elapsed);
@@ -369,6 +374,7 @@ async function main() {
       model: MODEL_ID,
       dtype: "q8",
       rrf_k: RRF_K,
+      keyword_weight: KEYWORD_WEIGHT,
       node: process.version,
       platform: `${platform()}-${arch()}`,
       cpu: cpus()[0]?.model ?? "unknown",

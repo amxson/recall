@@ -5,9 +5,15 @@ use serde::{Deserialize, Serialize};
 use crate::bm25::{Bm25Index, Bm25Params, ChunkId, RankedHit};
 use crate::chunker::DraftChunk;
 use crate::error::RecallError;
-use crate::fusion::{reciprocal_rank_fusion, FusedHit, DEFAULT_RRF_K};
+use crate::fusion::{
+    reciprocal_rank_fusion, weighted_score_fusion, FusedHit, DEFAULT_KEYWORD_WEIGHT, DEFAULT_RRF_K,
+};
 use crate::tokenizer::TokenizerConfig;
 use crate::vector::VectorStore;
+
+/// Candidates taken from each retriever before fusion. The lowest vector candidate sets the zero
+/// point for score fusion, so this stays fixed instead of changing with `top_k`.
+const FUSION_POOL: usize = 100;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct StoredChunk {
@@ -158,12 +164,8 @@ impl RecallIndex {
             let chunk_id = self.next_chunk_id;
             self.next_chunk_id += 1;
 
-            // Index heading + passage body together so section titles contribute to lexical recall
-            let lexical_text = match &draft.heading {
-                Some(h) if !h.is_empty() => format!("{h}\n{}", draft.text),
-                _ => draft.text.clone(),
-            };
-            self.bm25.add_chunk(chunk_id, &lexical_text);
+            let indexed_text = passage_index_text(title, draft.heading.as_deref(), &draft.text);
+            self.bm25.add_chunk(chunk_id, &indexed_text);
 
             if let Some(vecs) = embeddings {
                 self.vectors.upsert(chunk_id, &vecs[i])?;
@@ -252,13 +254,30 @@ impl RecallIndex {
         query: &str,
         query_embedding: &[f32],
         top_k: usize,
+        keyword_weight: Option<f32>,
+    ) -> Result<Vec<SearchResult>, RecallError> {
+        let (bm25_hits, vector_hits) = self.fusion_candidates(query, query_embedding, top_k)?;
+        let fused = weighted_score_fusion(
+            &bm25_hits,
+            &vector_hits,
+            keyword_weight.unwrap_or(DEFAULT_KEYWORD_WEIGHT),
+            top_k,
+        );
+        Ok(fused
+            .into_iter()
+            .filter_map(|hit| self.hydrate_fused(hit))
+            .collect())
+    }
+
+    /// Reciprocal Rank Fusion over the same candidates, kept as a benchmark baseline.
+    pub fn search_rrf(
+        &self,
+        query: &str,
+        query_embedding: &[f32],
+        top_k: usize,
         rrf_k: Option<f32>,
     ) -> Result<Vec<SearchResult>, RecallError> {
-        let pool = (top_k.saturating_mul(4)).max(50);
-        let bm25_hits = self.bm25.search(query, pool);
-        let mut vector_hits = self.vectors.search(query_embedding, pool)?;
-        // Exclude orthogonal or negatively correlated vectors from positive RRF boosts
-        vector_hits.retain(|hit| hit.score > 0.0);
+        let (bm25_hits, vector_hits) = self.fusion_candidates(query, query_embedding, top_k)?;
         let fused = reciprocal_rank_fusion(
             &bm25_hits,
             &vector_hits,
@@ -269,6 +288,20 @@ impl RecallIndex {
             .into_iter()
             .filter_map(|hit| self.hydrate_fused(hit))
             .collect())
+    }
+
+    fn fusion_candidates(
+        &self,
+        query: &str,
+        query_embedding: &[f32],
+        top_k: usize,
+    ) -> Result<(Vec<RankedHit>, Vec<RankedHit>), RecallError> {
+        let pool = top_k.max(FUSION_POOL);
+        let bm25_hits = self.bm25.search(query, pool);
+        let mut vector_hits = self.vectors.search(query_embedding, pool)?;
+        // Orthogonal or negatively correlated passages are not semantic matches
+        vector_hits.retain(|hit| hit.score > 0.0);
+        Ok((bm25_hits, vector_hits))
     }
 
     pub fn to_json(&self) -> Result<String, RecallError> {
@@ -318,6 +351,24 @@ impl RecallIndex {
             vector_score: hit.vector_score,
         })
     }
+}
+
+/// Text that BM25 indexes and the embedding model reads for one passage: page title, section
+/// heading, then body. A short section such as "Recap" says little about its page without the title.
+pub fn passage_index_text(title: &str, heading: Option<&str>, text: &str) -> String {
+    let title = title.trim();
+    let heading = heading.unwrap_or("").trim();
+    let mut out = String::with_capacity(title.len() + heading.len() + text.len() + 2);
+    if !title.is_empty() {
+        out.push_str(title);
+        out.push('\n');
+    }
+    if !heading.is_empty() && heading != title {
+        out.push_str(heading);
+        out.push('\n');
+    }
+    out.push_str(text);
+    out
 }
 
 /// Builds a Chrome Text Fragment link (`#:~:text=...`) stripped of any existing fragment.
@@ -391,6 +442,70 @@ mod tests {
         assert_eq!(results[0].bm25_rank, Some(1));
         assert_eq!(results[0].vector_rank, Some(1));
         assert!(results[0].jump_url.contains("#:~:text="));
+    }
+
+    #[test]
+    fn page_title_makes_every_section_findable() {
+        let mut idx = RecallIndex::new(2).unwrap();
+        let chunks = chunk_document(
+            "## Recap\n\nDeclare it once and reuse it.",
+            &ChunkingStrategy::heading_default(),
+        )
+        .unwrap();
+        idx.upsert_document("p", "https://e.com/p", "Cookie Parameters", 1, chunks, None)
+            .unwrap();
+        let hits = idx.search_keyword("cookie", 5);
+        assert_eq!(hits.len(), 1);
+        // The title is only indexed. The stored passage stays as it was on the page.
+        assert!(!hits[0].text.contains("Cookie"));
+    }
+
+    #[test]
+    fn index_text_skips_repeated_or_empty_titles() {
+        assert_eq!(
+            passage_index_text("CORS", Some("CORS"), "body"),
+            "CORS\nbody"
+        );
+        assert_eq!(
+            passage_index_text("CORS", Some("Recap"), "body"),
+            "CORS\nRecap\nbody"
+        );
+        assert_eq!(passage_index_text("", None, "body"), "body");
+    }
+
+    #[test]
+    fn hybrid_ranking_does_not_depend_on_result_count() {
+        let mut idx = RecallIndex::new(2).unwrap();
+        for i in 0..150u32 {
+            let angle = i as f32 / 100.0;
+            let chunks = chunk_document(
+                &format!(
+                    "passage {i} {}",
+                    if i % 7 == 0 { "cookie" } else { "header" }
+                ),
+                &ChunkingStrategy::fixed_default(),
+            )
+            .unwrap();
+            let id = format!("d{i}");
+            let vecs = vec![vec![angle.cos(), angle.sin()]; chunks.len()];
+            idx.upsert_document(
+                &id,
+                &format!("https://e.com/{i}"),
+                "",
+                1,
+                chunks,
+                Some(&vecs),
+            )
+            .unwrap();
+        }
+        let ids = |k| -> Vec<ChunkId> {
+            idx.search_hybrid("cookie", &[1.0, 0.0], k, None)
+                .unwrap()
+                .iter()
+                .map(|hit| hit.chunk_id)
+                .collect()
+        };
+        assert_eq!(ids(3)[..], ids(40)[..3]);
     }
 
     #[test]
