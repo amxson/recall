@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T13:05:07.059Z",
+  "generated_at": "2026-12-23T22:47:25.823Z",
   "corpus": {
     "source_repo": "fastapi/fastapi",
     "tag": "0.165.0",
@@ -18,9 +18,10 @@
     "model": "Xenova/all-MiniLM-L6-v2",
     "dtype": "q8",
     "rrf_k": 60,
-    "node": "v26.13.0",
-    "platform": "win32-x64",
-    "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz"
+    "keyword_weight": 0.5,
+    "node": "v22.24.0",
+    "platform": "linux-x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
   },
   "summary_table": [
     {
@@ -28,60 +29,81 @@
       "strategy": "fixed",
       "chunks": 298,
       "recall_at_1": 0.775,
-      "recall_at_5": 0.975,
-      "mrr_at_10": 0.8494,
-      "ndcg_at_10": 0.8812,
-      "p50_ms": 0.703,
-      "p95_ms": 1.922,
+      "recall_at_5": 1,
+      "mrr_at_10": 0.8508,
+      "ndcg_at_10": 0.8825,
+      "p50_ms": 0.165,
+      "p95_ms": 0.315,
       "by_category": {
         "heldout": {
           "count": 40,
           "recall_at_1": 0.775,
-          "recall_at_5": 0.975,
-          "mrr_at_10": 0.8494,
-          "ndcg_at_10": 0.8812
+          "recall_at_5": 1,
+          "mrr_at_10": 0.8508,
+          "ndcg_at_10": 0.8825
         }
       },
-      "misses_at_5_count": 1
+      "misses_at_5_count": 0
     },
     {
       "method": "vector",
       "strategy": "fixed",
       "chunks": 298,
-      "recall_at_1": 0.475,
+      "recall_at_1": 0.575,
       "recall_at_5": 0.9,
-      "mrr_at_10": 0.6476,
-      "ndcg_at_10": 0.7184,
-      "p50_ms": 1.119,
-      "p95_ms": 1.582,
+      "mrr_at_10": 0.7144,
+      "ndcg_at_10": 0.7719,
+      "p50_ms": 0.238,
+      "p95_ms": 0.348,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.475,
+          "recall_at_1": 0.575,
           "recall_at_5": 0.9,
-          "mrr_at_10": 0.6476,
-          "ndcg_at_10": 0.7184
+          "mrr_at_10": 0.7144,
+          "ndcg_at_10": 0.7719
         }
       },
       "misses_at_5_count": 4
     },
     {
-      "method": "hybrid",
+      "method": "rrf",
       "strategy": "fixed",
       "chunks": 298,
-      "recall_at_1": 0.625,
-      "recall_at_5": 0.975,
-      "mrr_at_10": 0.7781,
-      "ndcg_at_10": 0.8352,
-      "p50_ms": 1.361,
-      "p95_ms": 1.697,
+      "recall_at_1": 0.65,
+      "recall_at_5": 0.95,
+      "mrr_at_10": 0.7869,
+      "ndcg_at_10": 0.8409,
+      "p50_ms": 0.315,
+      "p95_ms": 0.474,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.625,
+          "recall_at_1": 0.65,
+          "recall_at_5": 0.95,
+          "mrr_at_10": 0.7869,
+          "ndcg_at_10": 0.8409
+        }
+      },
+      "misses_at_5_count": 2
+    },
+    {
+      "method": "hybrid",
+      "strategy": "fixed",
+      "chunks": 298,
+      "recall_at_1": 0.675,
+      "recall_at_5": 0.975,
+      "mrr_at_10": 0.8132,
+      "ndcg_at_10": 0.8615,
+      "p50_ms": 0.3,
+      "p95_ms": 0.408,
+      "by_category": {
+        "heldout": {
+          "count": 40,
+          "recall_at_1": 0.675,
           "recall_at_5": 0.975,
-          "mrr_at_10": 0.7781,
-          "ndcg_at_10": 0.8352
+          "mrr_at_10": 0.8132,
+          "ndcg_at_10": 0.8615
         }
       },
       "misses_at_5_count": 1
@@ -90,64 +112,85 @@
       "method": "bm25",
       "strategy": "heading",
       "chunks": 430,
-      "recall_at_1": 0.65,
-      "recall_at_5": 0.975,
-      "mrr_at_10": 0.7683,
-      "ndcg_at_10": 0.8155,
-      "p50_ms": 0.637,
-      "p95_ms": 1.279,
+      "recall_at_1": 0.75,
+      "recall_at_5": 0.95,
+      "mrr_at_10": 0.8225,
+      "ndcg_at_10": 0.8556,
+      "p50_ms": 0.134,
+      "p95_ms": 0.174,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.65,
-          "recall_at_5": 0.975,
-          "mrr_at_10": 0.7683,
-          "ndcg_at_10": 0.8155
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.95,
+          "mrr_at_10": 0.8225,
+          "ndcg_at_10": 0.8556
         }
       },
-      "misses_at_5_count": 1
+      "misses_at_5_count": 2
     },
     {
       "method": "vector",
       "strategy": "heading",
       "chunks": 430,
-      "recall_at_1": 0.625,
-      "recall_at_5": 0.825,
-      "mrr_at_10": 0.7256,
-      "ndcg_at_10": 0.7806,
-      "p50_ms": 1.244,
-      "p95_ms": 1.751,
+      "recall_at_1": 0.65,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.7605,
+      "ndcg_at_10": 0.8188,
+      "p50_ms": 0.28,
+      "p95_ms": 0.36,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.625,
-          "recall_at_5": 0.825,
-          "mrr_at_10": 0.7256,
-          "ndcg_at_10": 0.7806
+          "recall_at_1": 0.65,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7605,
+          "ndcg_at_10": 0.8188
         }
       },
-      "misses_at_5_count": 7
+      "misses_at_5_count": 4
+    },
+    {
+      "method": "rrf",
+      "strategy": "heading",
+      "chunks": 430,
+      "recall_at_1": 0.675,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.7901,
+      "ndcg_at_10": 0.8423,
+      "p50_ms": 0.359,
+      "p95_ms": 0.446,
+      "by_category": {
+        "heldout": {
+          "count": 40,
+          "recall_at_1": 0.675,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7901,
+          "ndcg_at_10": 0.8423
+        }
+      },
+      "misses_at_5_count": 4
     },
     {
       "method": "hybrid",
       "strategy": "heading",
       "chunks": 430,
-      "recall_at_1": 0.625,
-      "recall_at_5": 0.925,
-      "mrr_at_10": 0.7515,
-      "ndcg_at_10": 0.8131,
-      "p50_ms": 1.533,
-      "p95_ms": 2.01,
+      "recall_at_1": 0.7,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.7946,
+      "ndcg_at_10": 0.8454,
+      "p50_ms": 0.352,
+      "p95_ms": 0.437,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.625,
-          "recall_at_5": 0.925,
-          "mrr_at_10": 0.7515,
-          "ndcg_at_10": 0.8131
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7946,
+          "ndcg_at_10": 0.8454
         }
       },
-      "misses_at_5_count": 3
+      "misses_at_5_count": 4
     },
     {
       "method": "bm25",
@@ -155,17 +198,17 @@
       "chunks": 690,
       "recall_at_1": 0.675,
       "recall_at_5": 0.975,
-      "mrr_at_10": 0.7977,
-      "ndcg_at_10": 0.8383,
-      "p50_ms": 0.601,
-      "p95_ms": 1.836,
+      "mrr_at_10": 0.801,
+      "ndcg_at_10": 0.8411,
+      "p50_ms": 0.178,
+      "p95_ms": 0.239,
       "by_category": {
         "heldout": {
           "count": 40,
           "recall_at_1": 0.675,
           "recall_at_5": 0.975,
-          "mrr_at_10": 0.7977,
-          "ndcg_at_10": 0.8383
+          "mrr_at_10": 0.801,
+          "ndcg_at_10": 0.8411
         }
       },
       "misses_at_5_count": 1
@@ -174,53 +217,74 @@
       "method": "vector",
       "strategy": "sentence",
       "chunks": 690,
-      "recall_at_1": 0.55,
-      "recall_at_5": 0.85,
-      "mrr_at_10": 0.6936,
-      "ndcg_at_10": 0.7574,
-      "p50_ms": 1.638,
-      "p95_ms": 2.942,
+      "recall_at_1": 0.625,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.735,
+      "ndcg_at_10": 0.7934,
+      "p50_ms": 0.39,
+      "p95_ms": 0.475,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.55,
-          "recall_at_5": 0.85,
-          "mrr_at_10": 0.6936,
-          "ndcg_at_10": 0.7574
+          "recall_at_1": 0.625,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.735,
+          "ndcg_at_10": 0.7934
         }
       },
-      "misses_at_5_count": 6
+      "misses_at_5_count": 4
+    },
+    {
+      "method": "rrf",
+      "strategy": "sentence",
+      "chunks": 690,
+      "recall_at_1": 0.75,
+      "recall_at_5": 0.975,
+      "mrr_at_10": 0.8332,
+      "ndcg_at_10": 0.8748,
+      "p50_ms": 0.481,
+      "p95_ms": 0.554,
+      "by_category": {
+        "heldout": {
+          "count": 40,
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.975,
+          "mrr_at_10": 0.8332,
+          "ndcg_at_10": 0.8748
+        }
+      },
+      "misses_at_5_count": 1
     },
     {
       "method": "hybrid",
       "strategy": "sentence",
       "chunks": 690,
-      "recall_at_1": 0.725,
-      "recall_at_5": 0.925,
-      "mrr_at_10": 0.8182,
-      "ndcg_at_10": 0.8632,
-      "p50_ms": 1.605,
-      "p95_ms": 3.499,
+      "recall_at_1": 0.75,
+      "recall_at_5": 0.975,
+      "mrr_at_10": 0.835,
+      "ndcg_at_10": 0.8754,
+      "p50_ms": 0.482,
+      "p95_ms": 0.61,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.725,
-          "recall_at_5": 0.925,
-          "mrr_at_10": 0.8182,
-          "ndcg_at_10": 0.8632
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.975,
+          "mrr_at_10": 0.835,
+          "ndcg_at_10": 0.8754
         }
       },
-      "misses_at_5_count": 3
+      "misses_at_5_count": 1
     }
   ],
   "head_to_head_heading": {
     "strategy": "heading",
-    "hybrid_beats_bm25_mrr": 9,
-    "bm25_beats_hybrid_mrr": 8,
-    "hybrid_ties_bm25_mrr": 23,
-    "hybrid_beats_vector_mrr": 11,
-    "vector_beats_hybrid_mrr": 4,
-    "hybrid_ties_vector_mrr": 25,
+    "hybrid_beats_bm25_mrr": 8,
+    "bm25_beats_hybrid_mrr": 6,
+    "hybrid_ties_bm25_mrr": 26,
+    "hybrid_beats_vector_mrr": 9,
+    "vector_beats_hybrid_mrr": 3,
+    "hybrid_ties_vector_mrr": 28,
     "bm25_wins_examples": [
       {
         "id": "h03",
@@ -230,8 +294,8 @@
           "query-params-str-validations"
         ],
         "bm25_rank": 2,
-        "vector_rank": 9,
-        "hybrid_rank": 7,
+        "vector_rank": 10,
+        "hybrid_rank": 8,
         "vector_top1": "query-params"
       },
       {
@@ -242,9 +306,21 @@
           "server-sent-events"
         ],
         "bm25_rank": 1,
-        "vector_rank": 9,
+        "vector_rank": 2,
         "hybrid_rank": 1,
         "vector_top1": "first-steps"
+      },
+      {
+        "id": "h09",
+        "category": "heldout",
+        "query": "pydantic form validation if a file is included in the form",
+        "expected": [
+          "request-form-models"
+        ],
+        "bm25_rank": 1,
+        "vector_rank": 2,
+        "hybrid_rank": 1,
+        "vector_top1": "path-params"
       },
       {
         "id": "h15",
@@ -255,7 +331,7 @@
         ],
         "bm25_rank": 3,
         "vector_rank": 10,
-        "hybrid_rank": 5,
+        "hybrid_rank": 8,
         "vector_top1": "response-model"
       },
       {
@@ -267,8 +343,8 @@
           "server-sent-events"
         ],
         "bm25_rank": 1,
-        "vector_rank": 6,
-        "hybrid_rank": 6,
+        "vector_rank": 5,
+        "hybrid_rank": 7,
         "vector_top1": "response-model"
       },
       {
@@ -279,9 +355,21 @@
           "cors"
         ],
         "bm25_rank": 1,
-        "vector_rank": 7,
+        "vector_rank": 8,
         "hybrid_rank": 2,
-        "vector_top1": "first-steps"
+        "vector_top1": "server-sent-events"
+      },
+      {
+        "id": "h29",
+        "category": "heldout",
+        "query": "PEP 695 list aliases in form models are parsed as scalar values",
+        "expected": [
+          "request-form-models"
+        ],
+        "bm25_rank": 1,
+        "vector_rank": 2,
+        "hybrid_rank": 1,
+        "vector_top1": "body-nested-models"
       },
       {
         "id": "h32",
@@ -291,21 +379,9 @@
           "handling-errors"
         ],
         "bm25_rank": 1,
-        "vector_rank": 12,
-        "hybrid_rank": 10,
-        "vector_top1": "body-fields"
-      },
-      {
-        "id": "h38",
-        "category": "heldout",
-        "query": "Having trouble parsing form data sent with content type text/html",
-        "expected": [
-          "request-forms"
-        ],
-        "bm25_rank": 2,
-        "vector_rank": 4,
-        "hybrid_rank": 3,
-        "vector_top1": "request-form-models"
+        "vector_rank": 9,
+        "hybrid_rank": 7,
+        "vector_top1": "query-params-str-validations"
       }
     ],
     "vector_wins_examples": [
@@ -318,7 +394,7 @@
         ],
         "bm25_rank": 5,
         "vector_rank": 1,
-        "hybrid_rank": 2,
+        "hybrid_rank": 1,
         "bm25_top1": "server-sent-events"
       },
       {
@@ -334,39 +410,15 @@
         "bm25_top1": "cookie-param-models"
       },
       {
-        "id": "h27",
-        "category": "heldout",
-        "query": "Docs: User Guide - Extra Models - Union or anyOf possible example code mistake",
-        "expected": [
-          "extra-models"
-        ],
-        "bm25_rank": 2,
-        "vector_rank": 1,
-        "hybrid_rank": 1,
-        "bm25_top1": "index"
-      },
-      {
-        "id": "h29",
-        "category": "heldout",
-        "query": "PEP 695 list aliases in form models are parsed as scalar values",
-        "expected": [
-          "request-form-models"
-        ],
-        "bm25_rank": 4,
-        "vector_rank": 2,
-        "hybrid_rank": 2,
-        "bm25_top1": "first-steps"
-      },
-      {
         "id": "h35",
         "category": "heldout",
         "query": "Docs: Cookie parameter, note about JS error may be outdated",
         "expected": [
           "cookie-params"
         ],
-        "bm25_rank": 4,
+        "bm25_rank": 5,
         "vector_rank": 2,
-        "hybrid_rank": 1,
+        "hybrid_rank": 2,
         "bm25_top1": "response-status-code"
       },
       {
@@ -378,7 +430,7 @@
         ],
         "bm25_rank": 4,
         "vector_rank": 2,
-        "hybrid_rank": 5,
+        "hybrid_rank": 2,
         "bm25_top1": "server-sent-events"
       }
     ],
@@ -391,12 +443,28 @@
           "query-params-str-validations"
         ],
         "bm25_rank": 2,
-        "vector_rank": 9,
-        "hybrid_rank": 7,
+        "vector_rank": 10,
+        "hybrid_rank": 8,
         "hybrid_top3": [
           "query-params",
-          "header-param-models",
-          "path-params-numeric-validations"
+          "cookie-param-models",
+          "header-param-models"
+        ]
+      },
+      {
+        "id": "h15",
+        "category": "heldout",
+        "query": "Query default_factory typing excludes Pydantic data-aware factories",
+        "expected": [
+          "query-params-str-validations"
+        ],
+        "bm25_rank": 3,
+        "vector_rank": 10,
+        "hybrid_rank": 8,
+        "hybrid_top3": [
+          "query-param-models",
+          "response-model",
+          "body-updates"
         ]
       },
       {
@@ -408,12 +476,12 @@
           "server-sent-events"
         ],
         "bm25_rank": 1,
-        "vector_rank": 6,
-        "hybrid_rank": 6,
+        "vector_rank": 5,
+        "hybrid_rank": 7,
         "hybrid_top3": [
           "response-model",
-          "body-fields",
-          "body"
+          "body",
+          "schema-extra-example"
         ]
       },
       {
@@ -424,12 +492,12 @@
           "handling-errors"
         ],
         "bm25_rank": 1,
-        "vector_rank": 12,
-        "hybrid_rank": 10,
+        "vector_rank": 9,
+        "hybrid_rank": 7,
         "hybrid_top3": [
           "body-fields",
           "query-params-str-validations",
-          "schema-extra-example"
+          "first-steps"
         ]
       }
     ]
@@ -440,40 +508,21 @@
       "strategy": "fixed",
       "chunks": 298,
       "recall_at_1": 0.775,
-      "recall_at_5": 0.975,
-      "mrr_at_10": 0.8494,
-      "ndcg_at_10": 0.8812,
-      "p50_ms": 0.703,
-      "p95_ms": 1.922,
+      "recall_at_5": 1,
+      "mrr_at_10": 0.8508,
+      "ndcg_at_10": 0.8825,
+      "p50_ms": 0.165,
+      "p95_ms": 0.315,
       "by_category": {
         "heldout": {
           "count": 40,
           "recall_at_1": 0.775,
-          "recall_at_5": 0.975,
-          "mrr_at_10": 0.8494,
-          "ndcg_at_10": 0.8812
+          "recall_at_5": 1,
+          "mrr_at_10": 0.8508,
+          "ndcg_at_10": 0.8825
         }
       },
-      "misses_at_5": [
-        {
-          "id": "h35",
-          "category": "heldout",
-          "query": "Docs: Cookie parameter, note about JS error may be outdated",
-          "expected_docs": [
-            "cookie-params"
-          ],
-          "top3_docs": [
-            "body-fields",
-            "response-status-code",
-            "cookie-param-models"
-          ],
-          "first_rank": 7,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
-        }
-      ],
+      "misses_at_5": [],
       "per_query": [
         {
           "id": "h01",
@@ -718,8 +767,8 @@
           ],
           "top3_docs": [
             "server-sent-events",
-            "sql-databases",
-            "response-model"
+            "response-model",
+            "sql-databases"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -899,8 +948,8 @@
           ],
           "top3_docs": [
             "query-params-str-validations",
-            "body",
-            "request-files"
+            "response-model",
+            "body"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -954,7 +1003,7 @@
           "top3_docs": [
             "extra-models",
             "index",
-            "query-param-models"
+            "request-form-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1061,8 +1110,8 @@
           ],
           "top3_docs": [
             "metadata",
-            "handling-errors",
-            "first-steps"
+            "first-steps",
+            "handling-errors"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1097,14 +1146,14 @@
           ],
           "top3_docs": [
             "body-fields",
-            "response-status-code",
-            "cookie-param-models"
+            "cookie-param-models",
+            "response-status-code"
           ],
-          "first_rank": 7,
+          "first_rank": 5,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h36",
@@ -1202,19 +1251,19 @@
       "method": "vector",
       "strategy": "fixed",
       "chunks": 298,
-      "recall_at_1": 0.475,
+      "recall_at_1": 0.575,
       "recall_at_5": 0.9,
-      "mrr_at_10": 0.6476,
-      "ndcg_at_10": 0.7184,
-      "p50_ms": 1.119,
-      "p95_ms": 1.582,
+      "mrr_at_10": 0.7144,
+      "ndcg_at_10": 0.7719,
+      "p50_ms": 0.238,
+      "p95_ms": 0.348,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.475,
+          "recall_at_1": 0.575,
           "recall_at_5": 0.9,
-          "mrr_at_10": 0.6476,
-          "ndcg_at_10": 0.7184
+          "mrr_at_10": 0.7144,
+          "ndcg_at_10": 0.7719
         }
       },
       "misses_at_5": [
@@ -1228,13 +1277,13 @@
           "top3_docs": [
             "header-param-models",
             "first-steps",
-            "request-form-models"
+            "schema-extra-example"
           ],
-          "first_rank": null,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0,
-          "ndcg_at_10": 0
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h11",
@@ -1244,15 +1293,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "body",
+            "stream-json-lines",
             "query-params-str-validations",
-            "stream-json-lines"
+            "handling-errors"
           ],
-          "first_rank": 7,
+          "first_rank": 6,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
         },
         {
           "id": "h15",
@@ -1262,15 +1311,15 @@
             "query-params-str-validations"
           ],
           "top3_docs": [
+            "extra-data-types",
             "response-model",
-            "header-param-models",
-            "schema-extra-example"
+            "header-param-models"
           ],
-          "first_rank": 9,
+          "first_rank": 10,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1111,
-          "ndcg_at_10": 0.301
+          "mrr_at_10": 0.1,
+          "ndcg_at_10": 0.2891
         },
         {
           "id": "h32",
@@ -1282,9 +1331,9 @@
           "top3_docs": [
             "body",
             "schema-extra-example",
-            "response-model"
+            "body-fields"
           ],
-          "first_rank": 13,
+          "first_rank": null,
           "hit_at_1": false,
           "hit_at_5": false,
           "mrr_at_10": 0,
@@ -1302,7 +1351,7 @@
           "top3_docs": [
             "encoder",
             "path-params",
-            "handling-errors"
+            "stream-json-lines"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1337,14 +1386,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "query-params-str-validations",
-            "query-param-models"
+            "query-param-models",
+            "query-params-str-validations"
           ],
-          "first_rank": 2,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h04",
@@ -1390,15 +1439,15 @@
             "query-param-models"
           ],
           "top3_docs": [
-            "header-param-models",
             "query-param-models",
-            "query-params-str-validations"
+            "schema-extra-example",
+            "header-param-models"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h07",
@@ -1410,13 +1459,13 @@
           "top3_docs": [
             "header-param-models",
             "first-steps",
-            "request-form-models"
+            "schema-extra-example"
           ],
-          "first_rank": null,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0,
-          "ndcg_at_10": 0
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h08",
@@ -1480,15 +1529,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "body",
+            "stream-json-lines",
             "query-params-str-validations",
-            "stream-json-lines"
+            "handling-errors"
           ],
-          "first_rank": 7,
+          "first_rank": 6,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
         },
         {
           "id": "h12",
@@ -1499,8 +1548,8 @@
           ],
           "top3_docs": [
             "path-operation-configuration",
-            "bigger-applications",
-            "metadata"
+            "metadata",
+            "bigger-applications"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1536,13 +1585,13 @@
           "top3_docs": [
             "header-param-models",
             "sql-databases",
-            "body-updates"
+            "server-sent-events"
           ],
-          "first_rank": 5,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.2,
-          "ndcg_at_10": 0.3869
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h15",
@@ -1552,15 +1601,15 @@
             "query-params-str-validations"
           ],
           "top3_docs": [
+            "extra-data-types",
             "response-model",
-            "header-param-models",
-            "schema-extra-example"
+            "header-param-models"
           ],
-          "first_rank": 9,
+          "first_rank": 10,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1111,
-          "ndcg_at_10": 0.301
+          "mrr_at_10": 0.1,
+          "ndcg_at_10": 0.2891
         },
         {
           "id": "h16",
@@ -1570,15 +1619,15 @@
             "query-params"
           ],
           "top3_docs": [
-            "query-params-str-validations",
             "query-params",
+            "query-params-str-validations",
             "request-form-models"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h17",
@@ -1589,8 +1638,8 @@
           ],
           "top3_docs": [
             "request-form-models",
-            "body-updates",
-            "extra-models"
+            "extra-models",
+            "header-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1626,14 +1675,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "header-param-models",
-            "first-steps"
+            "stream-json-lines",
+            "header-param-models"
           ],
-          "first_rank": 5,
+          "first_rank": 2,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.2,
-          "ndcg_at_10": 0.2372
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h20",
@@ -1681,7 +1730,7 @@
           "top3_docs": [
             "background-tasks",
             "middleware",
-            "frontend"
+            "testing"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1697,15 +1746,15 @@
             "extra-data-types"
           ],
           "top3_docs": [
+            "extra-data-types",
             "response-model",
-            "body",
-            "extra-data-types"
+            "schema-extra-example"
           ],
-          "first_rank": 3,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h24",
@@ -1716,14 +1765,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "path-params-numeric-validations",
-            "query-params-str-validations"
+            "query-params-str-validations",
+            "path-params-numeric-validations"
           ],
-          "first_rank": 3,
+          "first_rank": 2,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h25",
@@ -1753,7 +1802,7 @@
           "top3_docs": [
             "extra-models",
             "response-model",
-            "response-status-code"
+            "body-nested-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1769,15 +1818,15 @@
             "extra-models"
           ],
           "top3_docs": [
-            "sql-databases",
             "extra-models",
-            "header-param-models"
+            "sql-databases",
+            "body-nested-models"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h28",
@@ -1788,14 +1837,14 @@
           ],
           "top3_docs": [
             "path-params-numeric-validations",
-            "body-nested-models",
-            "query-param-models"
+            "header-param-models",
+            "body-nested-models"
           ],
-          "first_rank": 3,
+          "first_rank": 5,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h29",
@@ -1843,7 +1892,7 @@
           "top3_docs": [
             "testing",
             "cors",
-            "first-steps"
+            "index"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1861,9 +1910,9 @@
           "top3_docs": [
             "body",
             "schema-extra-example",
-            "response-model"
+            "body-fields"
           ],
-          "first_rank": 13,
+          "first_rank": null,
           "hit_at_1": false,
           "hit_at_5": false,
           "mrr_at_10": 0,
@@ -1879,13 +1928,13 @@
           "top3_docs": [
             "schema-extra-example",
             "first-steps",
-            "path-params"
+            "metadata"
           ],
-          "first_rank": 4,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h34",
@@ -1896,8 +1945,8 @@
           ],
           "top3_docs": [
             "frontend",
-            "cors",
-            "handling-errors"
+            "handling-errors",
+            "middleware"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1932,8 +1981,8 @@
           ],
           "top3_docs": [
             "sql-databases",
-            "query-param-models",
-            "extra-models"
+            "extra-models",
+            "query-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -1951,7 +2000,7 @@
           "top3_docs": [
             "server-sent-events",
             "stream-json-lines",
-            "header-params"
+            "request-forms"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -2016,25 +2065,43 @@
       ]
     },
     {
-      "method": "hybrid",
+      "method": "rrf",
       "strategy": "fixed",
       "chunks": 298,
-      "recall_at_1": 0.625,
-      "recall_at_5": 0.975,
-      "mrr_at_10": 0.7781,
-      "ndcg_at_10": 0.8352,
-      "p50_ms": 1.361,
-      "p95_ms": 1.697,
+      "recall_at_1": 0.65,
+      "recall_at_5": 0.95,
+      "mrr_at_10": 0.7869,
+      "ndcg_at_10": 0.8409,
+      "p50_ms": 0.315,
+      "p95_ms": 0.474,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.625,
-          "recall_at_5": 0.975,
-          "mrr_at_10": 0.7781,
-          "ndcg_at_10": 0.8352
+          "recall_at_1": 0.65,
+          "recall_at_5": 0.95,
+          "mrr_at_10": 0.7869,
+          "ndcg_at_10": 0.8409
         }
       },
       "misses_at_5": [
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "response-model",
+            "query-param-models",
+            "body"
+          ],
+          "first_rank": 7,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
+        },
         {
           "id": "h32",
           "category": "heldout",
@@ -2044,14 +2111,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "schema-extra-example",
-            "body"
+            "body",
+            "query-params-str-validations"
           ],
-          "first_rank": 8,
+          "first_rank": 6,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.125,
-          "ndcg_at_10": 0.3155
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
         }
       ],
       "per_query": [
@@ -2065,7 +2132,7 @@
           "top3_docs": [
             "encoder",
             "stream-json-lines",
-            "server-sent-events"
+            "testing"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2100,14 +2167,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "path-params-numeric-validations",
-            "query-params-str-validations"
+            "query-param-models",
+            "path-params-numeric-validations"
           ],
-          "first_rank": 3,
+          "first_rank": 4,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
         },
         {
           "id": "h04",
@@ -2155,7 +2222,7 @@
           "top3_docs": [
             "header-param-models",
             "query-param-models",
-            "query-params-str-validations"
+            "cookie-param-models"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -2172,14 +2239,14 @@
           ],
           "top3_docs": [
             "header-param-models",
-            "stream-json-lines",
+            "server-sent-events",
             "query-param-models"
           ],
-          "first_rank": 4,
+          "first_rank": 2,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h08",
@@ -2316,14 +2383,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "body",
-            "query-params-str-validations"
+            "query-param-models",
+            "body"
           ],
-          "first_rank": 3,
+          "first_rank": 7,
           "hit_at_1": false,
-          "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "hit_at_5": false,
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
         },
         {
           "id": "h16",
@@ -2333,15 +2400,15 @@
             "query-params"
           ],
           "top3_docs": [
-            "body",
             "query-params",
+            "query-params-str-validations",
             "query-param-models"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h17",
@@ -2353,7 +2420,7 @@
           "top3_docs": [
             "request-form-models",
             "extra-models",
-            "header-param-models"
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2388,15 +2455,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
+            "schema-extra-example",
             "header-param-models",
-            "response-model",
-            "body"
+            "response-model"
           ],
           "first_rank": 4,
           "hit_at_1": false,
           "hit_at_5": true,
           "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4825
+          "ndcg_at_10": 0.4685
         },
         {
           "id": "h20",
@@ -2425,8 +2492,8 @@
           ],
           "top3_docs": [
             "cors",
-            "frontend",
-            "cookie-params"
+            "cookie-params",
+            "frontend"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2550,8 +2617,8 @@
             "query-param-models"
           ],
           "top3_docs": [
-            "cookie-param-models",
             "header-param-models",
+            "cookie-param-models",
             "query-param-models"
           ],
           "first_rank": 3,
@@ -2588,7 +2655,7 @@
           "top3_docs": [
             "cors",
             "middleware",
-            "cookie-params"
+            "cookie-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2623,14 +2690,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "schema-extra-example",
-            "body"
+            "body",
+            "query-params-str-validations"
           ],
-          "first_rank": 8,
+          "first_rank": 6,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.125,
-          "ndcg_at_10": 0.3155
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
         },
         {
           "id": "h33",
@@ -2641,14 +2708,14 @@
           ],
           "top3_docs": [
             "first-steps",
-            "metadata",
-            "schema-extra-example"
+            "schema-extra-example",
+            "metadata"
           ],
-          "first_rank": 2,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h34",
@@ -2659,8 +2726,771 @@
           ],
           "top3_docs": [
             "frontend",
+            "handling-errors",
+            "bigger-applications"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h35",
+          "category": "heldout",
+          "query": "Docs: Cookie parameter, note about JS error may be outdated",
+          "expected_docs": [
+            "cookie-params"
+          ],
+          "top3_docs": [
+            "cookie-param-models",
+            "cookie-params",
+            "query-params-str-validations"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h36",
+          "category": "heldout",
+          "query": "Clarify SQLModel Session cleanup",
+          "expected_docs": [
+            "sql-databases"
+          ],
+          "top3_docs": [
+            "sql-databases",
+            "extra-models",
+            "body-updates"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h37",
+          "category": "heldout",
+          "query": "JSONL streaming responses miss the anti-buffering headers (Cache-Control, X-Accel-Buffering) that SSE sets",
+          "expected_docs": [
+            "stream-json-lines"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "stream-json-lines",
+            "cors"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h38",
+          "category": "heldout",
+          "query": "Having trouble parsing form data sent with content type text/html",
+          "expected_docs": [
+            "request-forms"
+          ],
+          "top3_docs": [
+            "request-forms",
+            "request-files",
+            "request-form-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h39",
+          "category": "heldout",
+          "query": "Using the new JSON lines streaming feature, is there a way to raise an exception before starting the stream (e.g. return a 400 status instead of 200)?",
+          "expected_docs": [
+            "stream-json-lines"
+          ],
+          "top3_docs": [
+            "handling-errors",
+            "stream-json-lines",
+            "server-sent-events"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h40",
+          "category": "heldout",
+          "query": "Let a \"form\" pydantic model use `exclude=True` to not display that field in the docs",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "response-model",
+            "request-form-models",
+            "body-updates"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        }
+      ]
+    },
+    {
+      "method": "hybrid",
+      "strategy": "fixed",
+      "chunks": 298,
+      "recall_at_1": 0.675,
+      "recall_at_5": 0.975,
+      "mrr_at_10": 0.8132,
+      "ndcg_at_10": 0.8615,
+      "p50_ms": 0.3,
+      "p95_ms": 0.408,
+      "by_category": {
+        "heldout": {
+          "count": 40,
+          "recall_at_1": 0.675,
+          "recall_at_5": 0.975,
+          "mrr_at_10": 0.8132,
+          "ndcg_at_10": 0.8615
+        }
+      },
+      "misses_at_5": [
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "response-model",
+            "header-param-models",
+            "schema-extra-example"
+          ],
+          "first_rank": 9,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
+        }
+      ],
+      "per_query": [
+        {
+          "id": "h01",
+          "category": "heldout",
+          "query": "jsonable_encoder returns bytes for a compiled bytes regex, causing json.dumps to fail",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "stream-json-lines",
+            "extra-data-types"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h02",
+          "category": "heldout",
+          "query": "on_startup handlers run twice on routers included with include_router() (minimal reproduction for #13073)",
+          "expected_docs": [
+            "bigger-applications"
+          ],
+          "top3_docs": [
             "bigger-applications",
+            "frontend",
+            "middleware"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h03",
+          "category": "heldout",
+          "query": "Reusing the same `Query(None)` across routes causes a 422 depending on registration order",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params",
+            "query-param-models",
+            "query-params-str-validations"
+          ],
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
+        },
+        {
+          "id": "h04",
+          "category": "heldout",
+          "query": "app.frontend() fallback depends on the order of repeated Accept headers",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "cors",
+            "middleware"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h05",
+          "category": "heldout",
+          "query": "`tuple[bytes, ...]` with `File()` returns 422 instead of converting uploaded files to bytes",
+          "expected_docs": [
+            "request-files"
+          ],
+          "top3_docs": [
+            "request-files",
+            "request-forms-and-files",
+            "extra-data-types"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h06",
+          "category": "heldout",
+          "query": "get_openapi() raises KeyError when an app has more than 128 query parameter models (lru_cache maxsize in get_cached_model_fields)",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "query-param-models",
+            "query-params-str-validations"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h07",
+          "category": "heldout",
+          "query": "OpenAPI misrepresents SSE routes that yield both typed data and `ServerSentEvent`",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "stream-json-lines",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h08",
+          "category": "heldout",
+          "query": "Support datetime.tzinfo and zoneinfo.ZoneInfo in jsonable_encoder",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "extra-data-types",
+            "body-updates"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h09",
+          "category": "heldout",
+          "query": "pydantic form validation if a file is included in the form",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "request-forms-and-files",
+            "query-params-str-validations"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h10",
+          "category": "heldout",
+          "query": "Should jsonable_encoder provide a clearer error for non-UTF-8 bytes?",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "stream-json-lines",
+            "body-updates"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h11",
+          "category": "heldout",
+          "query": "Should explicit None in ServerSentEvent data serialize as JSON null?",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "server-sent-events",
+            "stream-json-lines"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h12",
+          "category": "heldout",
+          "query": "functools.partial endpoint description issue: docs show the partial docstring",
+          "expected_docs": [
+            "path-operation-configuration"
+          ],
+          "top3_docs": [
+            "path-operation-configuration",
+            "metadata",
+            "body-updates"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h13",
+          "category": "heldout",
+          "query": "Clarify extra=\"forbid\" behavior with multiple query parameter models",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "query-param-models",
+            "header-param-models",
+            "cookie-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h14",
+          "category": "heldout",
+          "query": "ServerSentEvent(data=BaseModel) ignores field aliases (by_alias=True) and response_model_* serialization options",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "server-sent-events",
+            "sql-databases"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "response-model",
+            "header-param-models",
+            "schema-extra-example"
+          ],
+          "first_rank": 9,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
+        },
+        {
+          "id": "h16",
+          "category": "heldout",
+          "query": "Recommended way to define optional parameters",
+          "expected_docs": [
+            "query-params"
+          ],
+          "top3_docs": [
+            "query-params",
+            "query-params-str-validations",
+            "query-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h17",
+          "category": "heldout",
+          "query": "Union of form models picks the wrong model when one has an omitted `bool` field (since 0.153.0)",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "extra-models",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h18",
+          "category": "heldout",
+          "query": "Header model aliases with uppercase characters are treated as extra headers",
+          "expected_docs": [
+            "header-param-models"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "header-params",
+            "query-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h19",
+          "category": "heldout",
+          "query": "Explicit `response_model` is ignored on streaming endpoints (JSONL & SSE), bypassing field exclusion and leaving empty OpenAPI `itemSchema`",
+          "expected_docs": [
+            "stream-json-lines",
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "schema-extra-example",
+            "response-model",
+            "header-param-models"
+          ],
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4825
+        },
+        {
+          "id": "h20",
+          "category": "heldout",
+          "query": "Improve typing for openapi_tags",
+          "expected_docs": [
+            "metadata"
+          ],
+          "top3_docs": [
+            "metadata",
+            "path-operation-configuration",
+            "schema-extra-example"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h21",
+          "category": "heldout",
+          "query": "I can't send requests from my Javascript script to my FastAPI backend.",
+          "expected_docs": [
+            "cors"
+          ],
+          "top3_docs": [
+            "cors",
+            "request-forms",
+            "frontend"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h22",
+          "category": "heldout",
+          "query": "How to handle long-running background tasks: FastAPI BackgroundTasks vs Celery?",
+          "expected_docs": [
+            "background-tasks"
+          ],
+          "top3_docs": [
+            "background-tasks",
+            "middleware",
+            "frontend"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h23",
+          "category": "heldout",
+          "query": "Docs: Extra Data Types example REST endpoint improvement",
+          "expected_docs": [
+            "extra-data-types"
+          ],
+          "top3_docs": [
+            "extra-data-types",
+            "body",
+            "response-model"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h24",
+          "category": "heldout",
+          "query": "Query list params using TypeAliasType only keep the last value",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "query-params",
+            "path-params-numeric-validations"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h25",
+          "category": "heldout",
+          "query": "app.frontend()'s fallback existence check (_fallback_file_exists) blocks the event loop with synchronous I/O",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "server-sent-events",
+            "request-files"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h26",
+          "category": "heldout",
+          "query": "Clarify Union documentation for response_model in python 3.10+",
+          "expected_docs": [
+            "extra-models"
+          ],
+          "top3_docs": [
+            "extra-models",
+            "response-model",
+            "response-status-code"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h27",
+          "category": "heldout",
+          "query": "Docs: User Guide - Extra Models - Union or anyOf possible example code mistake",
+          "expected_docs": [
+            "extra-models"
+          ],
+          "top3_docs": [
+            "extra-models",
+            "response-model",
+            "request-form-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h28",
+          "category": "heldout",
+          "query": "ValidationError on query param model with list-field and AliasChoices",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "cookie-param-models",
+            "query-param-models"
+          ],
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
+        },
+        {
+          "id": "h29",
+          "category": "heldout",
+          "query": "PEP 695 list aliases in form models are parsed as scalar values",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "body-nested-models",
+            "request-form-models",
+            "header-param-models"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h30",
+          "category": "heldout",
+          "query": "Docs idea: CORS section for browser extension origins (allow_origin_regex)",
+          "expected_docs": [
+            "cors"
+          ],
+          "top3_docs": [
+            "cors",
+            "middleware",
+            "cookie-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h31",
+          "category": "heldout",
+          "query": "docs: Broken link in the `TestClient.auth` reference",
+          "expected_docs": [
+            "testing"
+          ],
+          "top3_docs": [
+            "testing",
+            "cors",
+            "path-params"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h32",
+          "category": "heldout",
+          "query": "How to add Custom Error that are properly converted in the OpenAPI schema? (missing `detail` prop in `response`)",
+          "expected_docs": [
             "handling-errors"
+          ],
+          "top3_docs": [
+            "response-model",
+            "handling-errors",
+            "body"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h33",
+          "category": "heldout",
+          "query": "Invalid `contact`/`license_info` URL fails lazily at first /openapi.json request, not at app construction — confusing traceback",
+          "expected_docs": [
+            "metadata"
+          ],
+          "top3_docs": [
+            "metadata",
+            "first-steps",
+            "schema-extra-example"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h34",
+          "category": "heldout",
+          "query": "app.frontend() with fallback=\"index.html\" returns 404 for client side routes that have a dot in the last path segment (like /users/john.doe or /v/1.2.3)",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "handling-errors",
+            "static-files"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2714,7 +3544,7 @@
           "top3_docs": [
             "server-sent-events",
             "stream-json-lines",
-            "header-params"
+            "cors"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -2731,8 +3561,8 @@
           ],
           "top3_docs": [
             "request-forms",
-            "request-form-models",
-            "request-files"
+            "request-files",
+            "request-form-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2782,22 +3612,40 @@
       "method": "bm25",
       "strategy": "heading",
       "chunks": 430,
-      "recall_at_1": 0.65,
-      "recall_at_5": 0.975,
-      "mrr_at_10": 0.7683,
-      "ndcg_at_10": 0.8155,
-      "p50_ms": 0.637,
-      "p95_ms": 1.279,
+      "recall_at_1": 0.75,
+      "recall_at_5": 0.95,
+      "mrr_at_10": 0.8225,
+      "ndcg_at_10": 0.8556,
+      "p50_ms": 0.134,
+      "p95_ms": 0.174,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.65,
-          "recall_at_5": 0.975,
-          "mrr_at_10": 0.7683,
-          "ndcg_at_10": 0.8155
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.95,
+          "mrr_at_10": 0.8225,
+          "ndcg_at_10": 0.8556
         }
       },
       "misses_at_5": [
+        {
+          "id": "h06",
+          "category": "heldout",
+          "query": "get_openapi() raises KeyError when an app has more than 128 query parameter models (lru_cache maxsize in get_cached_model_fields)",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "handling-errors",
+            "response-model",
+            "cookie-param-models"
+          ],
+          "first_rank": 6,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
+        },
         {
           "id": "h28",
           "category": "heldout",
@@ -2807,8 +3655,8 @@
           ],
           "top3_docs": [
             "body-fields",
-            "query-params-str-validations",
-            "handling-errors"
+            "handling-errors",
+            "query-params-str-validations"
           ],
           "first_rank": 6,
           "hit_at_1": false,
@@ -2917,14 +3765,14 @@
           ],
           "top3_docs": [
             "handling-errors",
-            "cookie-param-models",
-            "response-model"
+            "response-model",
+            "cookie-param-models"
           ],
-          "first_rank": 5,
+          "first_rank": 6,
           "hit_at_1": false,
-          "hit_at_5": true,
-          "mrr_at_10": 0.2,
-          "ndcg_at_10": 0.3869
+          "hit_at_5": false,
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
         },
         {
           "id": "h07",
@@ -2936,7 +3784,7 @@
           "top3_docs": [
             "server-sent-events",
             "stream-json-lines",
-            "first-steps"
+            "bigger-applications"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -2970,15 +3818,15 @@
             "request-form-models"
           ],
           "top3_docs": [
-            "request-forms-and-files",
             "request-form-models",
+            "request-forms-and-files",
             "request-files"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h10",
@@ -2989,8 +3837,8 @@
           ],
           "top3_docs": [
             "server-sent-events",
-            "stream-json-lines",
-            "testing"
+            "testing",
+            "stream-json-lines"
           ],
           "first_rank": 5,
           "hit_at_1": false,
@@ -3116,7 +3964,7 @@
           "top3_docs": [
             "request-form-models",
             "response-model",
-            "header-param-models"
+            "extra-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3170,8 +4018,8 @@
           ],
           "top3_docs": [
             "metadata",
-            "sql-databases",
-            "extra-models"
+            "extra-models",
+            "sql-databases"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3260,8 +4108,8 @@
           ],
           "top3_docs": [
             "frontend",
-            "server-sent-events",
-            "stream-json-lines"
+            "stream-json-lines",
+            "server-sent-events"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3295,15 +4143,15 @@
             "extra-models"
           ],
           "top3_docs": [
-            "index",
             "extra-models",
+            "index",
             "response-status-code"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h28",
@@ -3314,8 +4162,8 @@
           ],
           "top3_docs": [
             "body-fields",
-            "query-params-str-validations",
-            "handling-errors"
+            "handling-errors",
+            "query-params-str-validations"
           ],
           "first_rank": 6,
           "hit_at_1": false,
@@ -3331,15 +4179,15 @@
             "request-form-models"
           ],
           "top3_docs": [
-            "first-steps",
-            "response-model",
-            "query-params-str-validations"
+            "request-form-models",
+            "query-params-str-validations",
+            "response-model"
           ],
-          "first_rank": 4,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h30",
@@ -3404,8 +4252,8 @@
           ],
           "top3_docs": [
             "metadata",
-            "handling-errors",
-            "first-steps"
+            "first-steps",
+            "handling-errors"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3440,14 +4288,14 @@
           ],
           "top3_docs": [
             "response-status-code",
-            "body-fields",
-            "frontend"
+            "cookie-param-models",
+            "body-fields"
           ],
-          "first_rank": 4,
+          "first_rank": 5,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h36",
@@ -3458,8 +4306,7 @@
           ],
           "top3_docs": [
             "sql-databases",
-            "response-model",
-            "testing"
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3493,15 +4340,15 @@
             "request-forms"
           ],
           "top3_docs": [
-            "request-files",
             "request-forms",
+            "request-files",
             "request-form-models"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h39",
@@ -3513,7 +4360,7 @@
           "top3_docs": [
             "handling-errors",
             "stream-json-lines",
-            "server-sent-events"
+            "response-status-code"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -3545,19 +4392,19 @@
       "method": "vector",
       "strategy": "heading",
       "chunks": 430,
-      "recall_at_1": 0.625,
-      "recall_at_5": 0.825,
-      "mrr_at_10": 0.7256,
-      "ndcg_at_10": 0.7806,
-      "p50_ms": 1.244,
-      "p95_ms": 1.751,
+      "recall_at_1": 0.65,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.7605,
+      "ndcg_at_10": 0.8188,
+      "p50_ms": 0.28,
+      "p95_ms": 0.36,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.625,
-          "recall_at_5": 0.825,
-          "mrr_at_10": 0.7256,
-          "ndcg_at_10": 0.7806
+          "recall_at_1": 0.65,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7605,
+          "ndcg_at_10": 0.8188
         }
       },
       "misses_at_5": [
@@ -3570,32 +4417,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "path-params",
-            "bigger-applications"
-          ],
-          "first_rank": 9,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1111,
-          "ndcg_at_10": 0.301
-        },
-        {
-          "id": "h07",
-          "category": "heldout",
-          "query": "OpenAPI misrepresents SSE routes that yield both typed data and `ServerSentEvent`",
-          "expected_docs": [
-            "server-sent-events"
-          ],
-          "top3_docs": [
-            "first-steps",
-            "metadata",
+            "cookie-params",
             "path-params"
           ],
-          "first_rank": 9,
+          "first_rank": 10,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1111,
-          "ndcg_at_10": 0.301
+          "mrr_at_10": 0.1,
+          "ndcg_at_10": 0.2891
         },
         {
           "id": "h15",
@@ -3606,33 +4435,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "body-updates",
-            "extra-data-types"
+            "extra-data-types",
+            "query-param-models"
           ],
           "first_rank": 10,
           "hit_at_1": false,
           "hit_at_5": false,
           "mrr_at_10": 0.1,
           "ndcg_at_10": 0.2891
-        },
-        {
-          "id": "h19",
-          "category": "heldout",
-          "query": "Explicit `response_model` is ignored on streaming endpoints (JSONL & SSE), bypassing field exclusion and leaving empty OpenAPI `itemSchema`",
-          "expected_docs": [
-            "stream-json-lines",
-            "server-sent-events"
-          ],
-          "top3_docs": [
-            "response-model",
-            "first-steps",
-            "handling-errors"
-          ],
-          "first_rank": 6,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.2184
         },
         {
           "id": "h21",
@@ -3642,33 +4452,15 @@
             "cors"
           ],
           "top3_docs": [
-            "first-steps",
             "server-sent-events",
-            "handling-errors"
+            "first-steps",
+            "index"
           ],
-          "first_rank": 7,
+          "first_rank": 8,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
-        },
-        {
-          "id": "h28",
-          "category": "heldout",
-          "query": "ValidationError on query param model with list-field and AliasChoices",
-          "expected_docs": [
-            "query-param-models"
-          ],
-          "top3_docs": [
-            "query-params-str-validations",
-            "header-param-models",
-            "query-params"
-          ],
-          "first_rank": 7,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.3155
         },
         {
           "id": "h32",
@@ -3678,15 +4470,15 @@
             "handling-errors"
           ],
           "top3_docs": [
-            "body-fields",
             "query-params-str-validations",
+            "body-fields",
             "response-model"
           ],
-          "first_rank": 12,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0,
-          "ndcg_at_10": 0
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         }
       ],
       "per_query": [
@@ -3735,14 +4527,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "path-params",
-            "bigger-applications"
+            "cookie-params",
+            "path-params"
           ],
-          "first_rank": 9,
+          "first_rank": 10,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1111,
-          "ndcg_at_10": 0.301
+          "mrr_at_10": 0.1,
+          "ndcg_at_10": 0.2891
         },
         {
           "id": "h04",
@@ -3754,7 +4546,7 @@
           "top3_docs": [
             "frontend",
             "middleware",
-            "cors"
+            "handling-errors"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3772,7 +4564,7 @@
           "top3_docs": [
             "request-files",
             "request-forms-and-files",
-            "query-params-str-validations"
+            "extra-data-types"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3792,11 +4584,11 @@
             "query-params-str-validations",
             "schema-extra-example"
           ],
-          "first_rank": 4,
+          "first_rank": 5,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h07",
@@ -3807,14 +4599,14 @@
           ],
           "top3_docs": [
             "first-steps",
-            "metadata",
-            "path-params"
+            "server-sent-events",
+            "schema-extra-example"
           ],
-          "first_rank": 9,
+          "first_rank": 2,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1111,
-          "ndcg_at_10": 0.301
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h08",
@@ -3826,7 +4618,7 @@
           "top3_docs": [
             "encoder",
             "server-sent-events",
-            "stream-json-lines"
+            "extra-data-types"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3844,7 +4636,7 @@
           "top3_docs": [
             "path-params",
             "request-form-models",
-            "query-params-str-validations"
+            "body-fields"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -3861,8 +4653,8 @@
           ],
           "top3_docs": [
             "encoder",
-            "server-sent-events",
-            "stream-json-lines"
+            "testing",
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3915,8 +4707,8 @@
           ],
           "top3_docs": [
             "query-param-models",
-            "header-param-models",
-            "cookie-param-models"
+            "cookie-param-models",
+            "header-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3934,7 +4726,7 @@
           "top3_docs": [
             "server-sent-events",
             "header-param-models",
-            "sql-databases"
+            "schema-extra-example"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -3951,8 +4743,8 @@
           ],
           "top3_docs": [
             "response-model",
-            "body-updates",
-            "extra-data-types"
+            "extra-data-types",
+            "query-param-models"
           ],
           "first_rank": 10,
           "hit_at_1": false,
@@ -4006,7 +4798,7 @@
           "top3_docs": [
             "header-param-models",
             "header-params",
-            "extra-models"
+            "body-nested-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4025,13 +4817,13 @@
           "top3_docs": [
             "response-model",
             "first-steps",
-            "handling-errors"
+            "body"
           ],
-          "first_rank": 6,
+          "first_rank": 5,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.2184
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.4556
         },
         {
           "id": "h20",
@@ -4042,8 +4834,8 @@
           ],
           "top3_docs": [
             "metadata",
-            "path-operation-configuration",
-            "first-steps"
+            "first-steps",
+            "path-operation-configuration"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4059,15 +4851,15 @@
             "cors"
           ],
           "top3_docs": [
-            "first-steps",
             "server-sent-events",
-            "handling-errors"
+            "first-steps",
+            "index"
           ],
-          "first_rank": 7,
+          "first_rank": 8,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.3155
         },
         {
           "id": "h22",
@@ -4079,7 +4871,7 @@
           "top3_docs": [
             "background-tasks",
             "middleware",
-            "frontend"
+            "server-sent-events"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4096,7 +4888,7 @@
           ],
           "top3_docs": [
             "extra-data-types",
-            "response-model",
+            "schema-extra-example",
             "body"
           ],
           "first_rank": 1,
@@ -4115,7 +4907,7 @@
           "top3_docs": [
             "query-params-str-validations",
             "query-params",
-            "body-multiple-params"
+            "query-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4132,8 +4924,8 @@
           ],
           "top3_docs": [
             "frontend",
-            "stream-json-lines",
-            "server-sent-events"
+            "server-sent-events",
+            "handling-errors"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4168,8 +4960,8 @@
           ],
           "top3_docs": [
             "extra-models",
-            "sql-databases",
-            "request-form-models"
+            "request-form-models",
+            "body-nested-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4186,14 +4978,14 @@
           ],
           "top3_docs": [
             "query-params-str-validations",
-            "header-param-models",
-            "query-params"
+            "body-nested-models",
+            "body"
           ],
-          "first_rank": 7,
+          "first_rank": 4,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "hit_at_5": true,
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
         },
         {
           "id": "h29",
@@ -4203,9 +4995,9 @@
             "request-form-models"
           ],
           "top3_docs": [
-            "schema-extra-example",
+            "body-nested-models",
             "request-form-models",
-            "query-params-str-validations"
+            "schema-extra-example"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -4223,7 +5015,7 @@
           "top3_docs": [
             "cors",
             "middleware",
-            "handling-errors"
+            "first-steps"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4241,7 +5033,7 @@
           "top3_docs": [
             "testing",
             "first-steps",
-            "sql-databases"
+            "debugging"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4257,15 +5049,15 @@
             "handling-errors"
           ],
           "top3_docs": [
-            "body-fields",
             "query-params-str-validations",
+            "body-fields",
             "response-model"
           ],
-          "first_rank": 12,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0,
-          "ndcg_at_10": 0
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h33",
@@ -4295,7 +5087,7 @@
           "top3_docs": [
             "frontend",
             "static-files",
-            "cors"
+            "bigger-applications"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4365,15 +5157,15 @@
             "request-forms"
           ],
           "top3_docs": [
+            "request-forms",
             "request-form-models",
-            "request-files",
-            "extra-data-types"
+            "request-files"
           ],
-          "first_rank": 4,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h39",
@@ -4403,33 +5195,33 @@
           "top3_docs": [
             "response-model",
             "body-updates",
-            "schema-extra-example"
+            "request-form-models"
           ],
-          "first_rank": 4,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         }
       ]
     },
     {
-      "method": "hybrid",
+      "method": "rrf",
       "strategy": "heading",
       "chunks": 430,
-      "recall_at_1": 0.625,
-      "recall_at_5": 0.925,
-      "mrr_at_10": 0.7515,
-      "ndcg_at_10": 0.8131,
-      "p50_ms": 1.533,
-      "p95_ms": 2.01,
+      "recall_at_1": 0.675,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.7901,
+      "ndcg_at_10": 0.8423,
+      "p50_ms": 0.359,
+      "p95_ms": 0.446,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.625,
-          "recall_at_5": 0.925,
-          "mrr_at_10": 0.7515,
-          "ndcg_at_10": 0.8131
+          "recall_at_1": 0.675,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7901,
+          "ndcg_at_10": 0.8423
         }
       },
       "misses_at_5": [
@@ -4442,8 +5234,26 @@
           ],
           "top3_docs": [
             "query-params",
-            "header-param-models",
-            "path-params-numeric-validations"
+            "cookie-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 9,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
+        },
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-param-models",
+            "body-updates",
+            "response-model"
           ],
           "first_rank": 7,
           "hit_at_1": false,
@@ -4464,11 +5274,11 @@
             "body-fields",
             "body"
           ],
-          "first_rank": 6,
+          "first_rank": 8,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.4118
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.378
         },
         {
           "id": "h32",
@@ -4479,14 +5289,14 @@
           ],
           "top3_docs": [
             "body-fields",
-            "query-params-str-validations",
-            "schema-extra-example"
+            "first-steps",
+            "response-model"
           ],
-          "first_rank": 10,
+          "first_rank": 7,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1,
-          "ndcg_at_10": 0.2891
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
         }
       ],
       "per_query": [
@@ -4535,14 +5345,832 @@
           ],
           "top3_docs": [
             "query-params",
+            "cookie-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 9,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
+        },
+        {
+          "id": "h04",
+          "category": "heldout",
+          "query": "app.frontend() fallback depends on the order of repeated Accept headers",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "middleware",
+            "handling-errors"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h05",
+          "category": "heldout",
+          "query": "`tuple[bytes, ...]` with `File()` returns 422 instead of converting uploaded files to bytes",
+          "expected_docs": [
+            "request-files"
+          ],
+          "top3_docs": [
+            "request-files",
+            "request-forms-and-files",
+            "extra-data-types"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h06",
+          "category": "heldout",
+          "query": "get_openapi() raises KeyError when an app has more than 128 query parameter models (lru_cache maxsize in get_cached_model_fields)",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
             "header-param-models",
-            "path-params-numeric-validations"
+            "query-param-models",
+            "query-params-str-validations"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h07",
+          "category": "heldout",
+          "query": "OpenAPI misrepresents SSE routes that yield both typed data and `ServerSentEvent`",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "header-param-models",
+            "first-steps"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h08",
+          "category": "heldout",
+          "query": "Support datetime.tzinfo and zoneinfo.ZoneInfo in jsonable_encoder",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "server-sent-events",
+            "stream-json-lines"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h09",
+          "category": "heldout",
+          "query": "pydantic form validation if a file is included in the form",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "request-forms-and-files",
+            "body-fields"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h10",
+          "category": "heldout",
+          "query": "Should jsonable_encoder provide a clearer error for non-UTF-8 bytes?",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "testing",
+            "encoder",
+            "server-sent-events"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h11",
+          "category": "heldout",
+          "query": "Should explicit None in ServerSentEvent data serialize as JSON null?",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "query-params-str-validations",
+            "body"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h12",
+          "category": "heldout",
+          "query": "functools.partial endpoint description issue: docs show the partial docstring",
+          "expected_docs": [
+            "path-operation-configuration"
+          ],
+          "top3_docs": [
+            "path-operation-configuration",
+            "metadata",
+            "schema-extra-example"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h13",
+          "category": "heldout",
+          "query": "Clarify extra=\"forbid\" behavior with multiple query parameter models",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "cookie-param-models",
+            "query-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h14",
+          "category": "heldout",
+          "query": "ServerSentEvent(data=BaseModel) ignores field aliases (by_alias=True) and response_model_* serialization options",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "response-model",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-param-models",
+            "body-updates",
+            "response-model"
           ],
           "first_rank": 7,
           "hit_at_1": false,
           "hit_at_5": false,
           "mrr_at_10": 0.1429,
           "ndcg_at_10": 0.3333
+        },
+        {
+          "id": "h16",
+          "category": "heldout",
+          "query": "Recommended way to define optional parameters",
+          "expected_docs": [
+            "query-params"
+          ],
+          "top3_docs": [
+            "query-params",
+            "path-params-numeric-validations",
+            "query-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h17",
+          "category": "heldout",
+          "query": "Union of form models picks the wrong model when one has an omitted `bool` field (since 0.153.0)",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "extra-models",
+            "request-forms"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h18",
+          "category": "heldout",
+          "query": "Header model aliases with uppercase characters are treated as extra headers",
+          "expected_docs": [
+            "header-param-models"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "header-params",
+            "query-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h19",
+          "category": "heldout",
+          "query": "Explicit `response_model` is ignored on streaming endpoints (JSONL & SSE), bypassing field exclusion and leaving empty OpenAPI `itemSchema`",
+          "expected_docs": [
+            "stream-json-lines",
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "response-model",
+            "body-fields",
+            "body"
+          ],
+          "first_rank": 8,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.378
+        },
+        {
+          "id": "h20",
+          "category": "heldout",
+          "query": "Improve typing for openapi_tags",
+          "expected_docs": [
+            "metadata"
+          ],
+          "top3_docs": [
+            "metadata",
+            "path-operation-configuration",
+            "first-steps"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h21",
+          "category": "heldout",
+          "query": "I can't send requests from my Javascript script to my FastAPI backend.",
+          "expected_docs": [
+            "cors"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "cors",
+            "stream-json-lines"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h22",
+          "category": "heldout",
+          "query": "How to handle long-running background tasks: FastAPI BackgroundTasks vs Celery?",
+          "expected_docs": [
+            "background-tasks"
+          ],
+          "top3_docs": [
+            "background-tasks",
+            "middleware",
+            "debugging"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h23",
+          "category": "heldout",
+          "query": "Docs: Extra Data Types example REST endpoint improvement",
+          "expected_docs": [
+            "extra-data-types"
+          ],
+          "top3_docs": [
+            "extra-data-types",
+            "body-fields",
+            "schema-extra-example"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h24",
+          "category": "heldout",
+          "query": "Query list params using TypeAliasType only keep the last value",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "query-params",
+            "body-nested-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h25",
+          "category": "heldout",
+          "query": "app.frontend()'s fallback existence check (_fallback_file_exists) blocks the event loop with synchronous I/O",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "server-sent-events",
+            "static-files"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h26",
+          "category": "heldout",
+          "query": "Clarify Union documentation for response_model in python 3.10+",
+          "expected_docs": [
+            "extra-models"
+          ],
+          "top3_docs": [
+            "extra-models",
+            "response-model",
+            "response-status-code"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h27",
+          "category": "heldout",
+          "query": "Docs: User Guide - Extra Models - Union or anyOf possible example code mistake",
+          "expected_docs": [
+            "extra-models"
+          ],
+          "top3_docs": [
+            "extra-models",
+            "request-form-models",
+            "response-model"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h28",
+          "category": "heldout",
+          "query": "ValidationError on query param model with list-field and AliasChoices",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "header-param-models",
+            "handling-errors"
+          ],
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
+        },
+        {
+          "id": "h29",
+          "category": "heldout",
+          "query": "PEP 695 list aliases in form models are parsed as scalar values",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "header-param-models",
+            "body-nested-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h30",
+          "category": "heldout",
+          "query": "Docs idea: CORS section for browser extension origins (allow_origin_regex)",
+          "expected_docs": [
+            "cors"
+          ],
+          "top3_docs": [
+            "cors",
+            "middleware",
+            "cookie-params"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h31",
+          "category": "heldout",
+          "query": "docs: Broken link in the `TestClient.auth` reference",
+          "expected_docs": [
+            "testing"
+          ],
+          "top3_docs": [
+            "testing",
+            "sql-databases",
+            "path-params"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h32",
+          "category": "heldout",
+          "query": "How to add Custom Error that are properly converted in the OpenAPI schema? (missing `detail` prop in `response`)",
+          "expected_docs": [
+            "handling-errors"
+          ],
+          "top3_docs": [
+            "body-fields",
+            "first-steps",
+            "response-model"
+          ],
+          "first_rank": 7,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
+        },
+        {
+          "id": "h33",
+          "category": "heldout",
+          "query": "Invalid `contact`/`license_info` URL fails lazily at first /openapi.json request, not at app construction — confusing traceback",
+          "expected_docs": [
+            "metadata"
+          ],
+          "top3_docs": [
+            "metadata",
+            "first-steps",
+            "schema-extra-example"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h34",
+          "category": "heldout",
+          "query": "app.frontend() with fallback=\"index.html\" returns 404 for client side routes that have a dot in the last path segment (like /users/john.doe or /v/1.2.3)",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "static-files",
+            "bigger-applications"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h35",
+          "category": "heldout",
+          "query": "Docs: Cookie parameter, note about JS error may be outdated",
+          "expected_docs": [
+            "cookie-params"
+          ],
+          "top3_docs": [
+            "cookie-param-models",
+            "cookie-params",
+            "response-status-code"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h36",
+          "category": "heldout",
+          "query": "Clarify SQLModel Session cleanup",
+          "expected_docs": [
+            "sql-databases"
+          ],
+          "top3_docs": [
+            "sql-databases",
+            "cookie-param-models",
+            "extra-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h37",
+          "category": "heldout",
+          "query": "JSONL streaming responses miss the anti-buffering headers (Cache-Control, X-Accel-Buffering) that SSE sets",
+          "expected_docs": [
+            "stream-json-lines"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "stream-json-lines",
+            "cors"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h38",
+          "category": "heldout",
+          "query": "Having trouble parsing form data sent with content type text/html",
+          "expected_docs": [
+            "request-forms"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "request-forms",
+            "request-files"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h39",
+          "category": "heldout",
+          "query": "Using the new JSON lines streaming feature, is there a way to raise an exception before starting the stream (e.g. return a 400 status instead of 200)?",
+          "expected_docs": [
+            "stream-json-lines"
+          ],
+          "top3_docs": [
+            "stream-json-lines",
+            "handling-errors",
+            "server-sent-events"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h40",
+          "category": "heldout",
+          "query": "Let a \"form\" pydantic model use `exclude=True` to not display that field in the docs",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "response-model",
+            "body-updates",
+            "request-form-models"
+          ],
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
+        }
+      ]
+    },
+    {
+      "method": "hybrid",
+      "strategy": "heading",
+      "chunks": 430,
+      "recall_at_1": 0.7,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.7946,
+      "ndcg_at_10": 0.8454,
+      "p50_ms": 0.352,
+      "p95_ms": 0.437,
+      "by_category": {
+        "heldout": {
+          "count": 40,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.7946,
+          "ndcg_at_10": 0.8454
+        }
+      },
+      "misses_at_5": [
+        {
+          "id": "h03",
+          "category": "heldout",
+          "query": "Reusing the same `Query(None)` across routes causes a 422 depending on registration order",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params",
+            "cookie-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 8,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.3155
+        },
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-param-models",
+            "response-model",
+            "body-updates"
+          ],
+          "first_rank": 8,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.3155
+        },
+        {
+          "id": "h19",
+          "category": "heldout",
+          "query": "Explicit `response_model` is ignored on streaming endpoints (JSONL & SSE), bypassing field exclusion and leaving empty OpenAPI `itemSchema`",
+          "expected_docs": [
+            "stream-json-lines",
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "response-model",
+            "body",
+            "schema-extra-example"
+          ],
+          "first_rank": 7,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3978
+        },
+        {
+          "id": "h32",
+          "category": "heldout",
+          "query": "How to add Custom Error that are properly converted in the OpenAPI schema? (missing `detail` prop in `response`)",
+          "expected_docs": [
+            "handling-errors"
+          ],
+          "top3_docs": [
+            "body-fields",
+            "query-params-str-validations",
+            "first-steps"
+          ],
+          "first_rank": 7,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
+        }
+      ],
+      "per_query": [
+        {
+          "id": "h01",
+          "category": "heldout",
+          "query": "jsonable_encoder returns bytes for a compiled bytes regex, causing json.dumps to fail",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "testing",
+            "stream-json-lines"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h02",
+          "category": "heldout",
+          "query": "on_startup handlers run twice on routers included with include_router() (minimal reproduction for #13073)",
+          "expected_docs": [
+            "bigger-applications"
+          ],
+          "top3_docs": [
+            "bigger-applications",
+            "frontend",
+            "middleware"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h03",
+          "category": "heldout",
+          "query": "Reusing the same `Query(None)` across routes causes a 422 depending on registration order",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params",
+            "cookie-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 8,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.3155
         },
         {
           "id": "h04",
@@ -4607,8 +6235,8 @@
           ],
           "top3_docs": [
             "server-sent-events",
-            "stream-json-lines",
-            "first-steps"
+            "first-steps",
+            "header-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4644,7 +6272,7 @@
           "top3_docs": [
             "request-form-models",
             "request-forms-and-files",
-            "request-files"
+            "path-params"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4660,15 +6288,15 @@
             "encoder"
           ],
           "top3_docs": [
-            "server-sent-events",
             "encoder",
-            "stream-json-lines"
+            "testing",
+            "server-sent-events"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h11",
@@ -4678,15 +6306,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "query-params-str-validations",
             "server-sent-events",
+            "query-params-str-validations",
             "body"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h12",
@@ -4698,7 +6326,7 @@
           "top3_docs": [
             "path-operation-configuration",
             "metadata",
-            "first-steps"
+            "body-updates"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4733,8 +6361,8 @@
           ],
           "top3_docs": [
             "server-sent-events",
-            "response-model",
-            "sql-databases"
+            "header-param-models",
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4751,14 +6379,14 @@
           ],
           "top3_docs": [
             "query-param-models",
-            "body-updates",
-            "extra-models"
+            "response-model",
+            "body-updates"
           ],
-          "first_rank": 5,
+          "first_rank": 8,
           "hit_at_1": false,
-          "hit_at_5": true,
-          "mrr_at_10": 0.2,
-          "ndcg_at_10": 0.3869
+          "hit_at_5": false,
+          "mrr_at_10": 0.125,
+          "ndcg_at_10": 0.3155
         },
         {
           "id": "h16",
@@ -4769,8 +6397,8 @@
           ],
           "top3_docs": [
             "query-params",
-            "query-param-models",
-            "header-params"
+            "path-params-numeric-validations",
+            "cookie-params"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4787,8 +6415,8 @@
           ],
           "top3_docs": [
             "request-form-models",
-            "schema-extra-example",
-            "extra-models"
+            "extra-models",
+            "request-forms"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4824,14 +6452,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "body-fields",
-            "body"
+            "body",
+            "schema-extra-example"
           ],
-          "first_rank": 6,
+          "first_rank": 7,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.4118
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3978
         },
         {
           "id": "h20",
@@ -4843,7 +6471,7 @@
           "top3_docs": [
             "metadata",
             "path-operation-configuration",
-            "schema-extra-example"
+            "first-steps"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4861,7 +6489,7 @@
           "top3_docs": [
             "server-sent-events",
             "cors",
-            "frontend"
+            "stream-json-lines"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -4879,7 +6507,7 @@
           "top3_docs": [
             "background-tasks",
             "middleware",
-            "index"
+            "frontend"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4933,7 +6561,7 @@
           "top3_docs": [
             "frontend",
             "server-sent-events",
-            "stream-json-lines"
+            "static-files"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -4969,7 +6597,7 @@
           "top3_docs": [
             "extra-models",
             "request-form-models",
-            "sql-databases"
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5003,15 +6631,15 @@
             "request-form-models"
           ],
           "top3_docs": [
-            "header-param-models",
             "request-form-models",
-            "response-model"
+            "header-param-models",
+            "body-nested-models"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h30",
@@ -5040,8 +6668,8 @@
           ],
           "top3_docs": [
             "testing",
-            "sql-databases",
-            "handling-errors"
+            "first-steps",
+            "sql-databases"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5059,13 +6687,13 @@
           "top3_docs": [
             "body-fields",
             "query-params-str-validations",
-            "schema-extra-example"
+            "first-steps"
           ],
-          "first_rank": 10,
+          "first_rank": 7,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1,
-          "ndcg_at_10": 0.2891
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
         },
         {
           "id": "h33",
@@ -5077,7 +6705,7 @@
           "top3_docs": [
             "metadata",
             "first-steps",
-            "handling-errors"
+            "schema-extra-example"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5111,15 +6739,15 @@
             "cookie-params"
           ],
           "top3_docs": [
-            "cookie-params",
             "cookie-param-models",
+            "cookie-params",
             "response-status-code"
           ],
-          "first_rank": 1,
-          "hit_at_1": true,
+          "first_rank": 2,
+          "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 1,
-          "ndcg_at_10": 1
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h36",
@@ -5130,7 +6758,7 @@
           ],
           "top3_docs": [
             "sql-databases",
-            "body-updates",
+            "cookie-param-models",
             "extra-models"
           ],
           "first_rank": 1,
@@ -5148,14 +6776,14 @@
           ],
           "top3_docs": [
             "server-sent-events",
-            "cors",
-            "handling-errors"
+            "stream-json-lines",
+            "cors"
           ],
-          "first_rank": 5,
+          "first_rank": 2,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.2,
-          "ndcg_at_10": 0.3869
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h38",
@@ -5183,15 +6811,15 @@
             "stream-json-lines"
           ],
           "top3_docs": [
-            "handling-errors",
             "stream-json-lines",
+            "handling-errors",
             "server-sent-events"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h40",
@@ -5219,17 +6847,17 @@
       "chunks": 690,
       "recall_at_1": 0.675,
       "recall_at_5": 0.975,
-      "mrr_at_10": 0.7977,
-      "ndcg_at_10": 0.8383,
-      "p50_ms": 0.601,
-      "p95_ms": 1.836,
+      "mrr_at_10": 0.801,
+      "ndcg_at_10": 0.8411,
+      "p50_ms": 0.178,
+      "p95_ms": 0.239,
       "by_category": {
         "heldout": {
           "count": 40,
           "recall_at_1": 0.675,
           "recall_at_5": 0.975,
-          "mrr_at_10": 0.7977,
-          "ndcg_at_10": 0.8383
+          "mrr_at_10": 0.801,
+          "ndcg_at_10": 0.8411
         }
       },
       "misses_at_5": [
@@ -5243,7 +6871,7 @@
           "top3_docs": [
             "response-model",
             "cookie-param-models",
-            "header-param-models"
+            "handling-errors"
           ],
           "first_rank": 8,
           "hit_at_1": false,
@@ -5353,7 +6981,7 @@
           "top3_docs": [
             "response-model",
             "cookie-param-models",
-            "header-param-models"
+            "handling-errors"
           ],
           "first_rank": 8,
           "hit_at_1": false,
@@ -5407,7 +7035,7 @@
           "top3_docs": [
             "request-form-models",
             "request-forms-and-files",
-            "request-files"
+            "request-forms"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5443,7 +7071,7 @@
           "top3_docs": [
             "server-sent-events",
             "query-params-str-validations",
-            "header-param-models"
+            "stream-json-lines"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5550,8 +7178,8 @@
           ],
           "top3_docs": [
             "request-form-models",
-            "schema-extra-example",
-            "request-forms"
+            "extra-models",
+            "schema-extra-example"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5696,7 +7324,7 @@
           "top3_docs": [
             "frontend",
             "first-steps",
-            "server-sent-events"
+            "static-files"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5712,15 +7340,15 @@
             "extra-models"
           ],
           "top3_docs": [
-            "extra-models",
             "response-model",
+            "extra-models",
             "query-params"
           ],
-          "first_rank": 1,
-          "hit_at_1": true,
+          "first_rank": 2,
+          "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 1,
-          "ndcg_at_10": 1
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h27",
@@ -5730,15 +7358,15 @@
             "extra-models"
           ],
           "top3_docs": [
-            "index",
             "extra-models",
-            "static-files"
+            "index",
+            "schema-extra-example"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h28",
@@ -5876,13 +7504,13 @@
           "top3_docs": [
             "cookie-param-models",
             "response-status-code",
-            "body-fields"
+            "cookie-params"
           ],
-          "first_rank": 5,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.2,
-          "ndcg_at_10": 0.3869
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h36",
@@ -5893,8 +7521,7 @@
           ],
           "top3_docs": [
             "sql-databases",
-            "testing",
-            "response-model"
+            "testing"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -5930,7 +7557,7 @@
           "top3_docs": [
             "request-files",
             "request-forms",
-            "path-params"
+            "server-sent-events"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -5980,19 +7607,19 @@
       "method": "vector",
       "strategy": "sentence",
       "chunks": 690,
-      "recall_at_1": 0.55,
-      "recall_at_5": 0.85,
-      "mrr_at_10": 0.6936,
-      "ndcg_at_10": 0.7574,
-      "p50_ms": 1.638,
-      "p95_ms": 2.942,
+      "recall_at_1": 0.625,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.735,
+      "ndcg_at_10": 0.7934,
+      "p50_ms": 0.39,
+      "p95_ms": 0.475,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.55,
-          "recall_at_5": 0.85,
-          "mrr_at_10": 0.6936,
-          "ndcg_at_10": 0.7574
+          "recall_at_1": 0.625,
+          "recall_at_5": 0.9,
+          "mrr_at_10": 0.735,
+          "ndcg_at_10": 0.7934
         }
       },
       "misses_at_5": [
@@ -6005,14 +7632,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "path-params-numeric-validations",
-            "query-param-models"
+            "query-param-models",
+            "header-param-models"
           ],
-          "first_rank": 11,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0,
-          "ndcg_at_10": 0
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h07",
@@ -6023,50 +7650,14 @@
           ],
           "top3_docs": [
             "schema-extra-example",
-            "header-param-models",
-            "first-steps"
-          ],
-          "first_rank": 6,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
-        },
-        {
-          "id": "h11",
-          "category": "heldout",
-          "query": "Should explicit None in ServerSentEvent data serialize as JSON null?",
-          "expected_docs": [
-            "server-sent-events"
-          ],
-          "top3_docs": [
-            "response-model",
-            "body",
-            "handling-errors"
-          ],
-          "first_rank": 7,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
-        },
-        {
-          "id": "h15",
-          "category": "heldout",
-          "query": "Query default_factory typing excludes Pydantic data-aware factories",
-          "expected_docs": [
-            "query-params-str-validations"
-          ],
-          "top3_docs": [
-            "body",
-            "response-model",
+            "first-steps",
             "header-param-models"
           ],
-          "first_rank": 6,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h23",
@@ -6076,9 +7667,9 @@
             "extra-data-types"
           ],
           "top3_docs": [
-            "first-steps",
-            "response-model",
-            "schema-extra-example"
+            "schema-extra-example",
+            "body-fields",
+            "body"
           ],
           "first_rank": null,
           "hit_at_1": false,
@@ -6095,14 +7686,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "query-params-str-validations",
-            "body-fields"
+            "path-operation-configuration",
+            "query-params-str-validations"
           ],
-          "first_rank": 10,
+          "first_rank": 7,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1,
-          "ndcg_at_10": 0.2891
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
         }
       ],
       "per_query": [
@@ -6132,8 +7723,7 @@
             "bigger-applications"
           ],
           "top3_docs": [
-            "bigger-applications",
-            "middleware"
+            "bigger-applications"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6150,14 +7740,14 @@
           ],
           "top3_docs": [
             "query-params",
-            "path-params-numeric-validations",
-            "query-param-models"
+            "query-param-models",
+            "header-param-models"
           ],
-          "first_rank": 11,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0,
-          "ndcg_at_10": 0
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h04",
@@ -6167,15 +7757,15 @@
             "frontend"
           ],
           "top3_docs": [
-            "middleware",
             "frontend",
+            "middleware",
             "header-params"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h05",
@@ -6204,14 +7794,14 @@
           ],
           "top3_docs": [
             "query-params-str-validations",
-            "header-param-models",
-            "schema-extra-example"
+            "schema-extra-example",
+            "query-param-models"
           ],
-          "first_rank": 4,
+          "first_rank": 3,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4307
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h07",
@@ -6222,14 +7812,14 @@
           ],
           "top3_docs": [
             "schema-extra-example",
-            "header-param-models",
-            "first-steps"
+            "first-steps",
+            "header-param-models"
           ],
-          "first_rank": 6,
+          "first_rank": 9,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
+          "mrr_at_10": 0.1111,
+          "ndcg_at_10": 0.301
         },
         {
           "id": "h08",
@@ -6241,7 +7831,7 @@
           "top3_docs": [
             "encoder",
             "server-sent-events",
-            "stream-json-lines"
+            "extra-data-types"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6257,15 +7847,15 @@
             "request-form-models"
           ],
           "top3_docs": [
-            "query-params-str-validations",
             "path-params",
-            "request-form-models"
+            "request-form-models",
+            "response-model"
           ],
-          "first_rank": 3,
+          "first_rank": 2,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h10",
@@ -6293,15 +7883,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "response-model",
             "body",
-            "handling-errors"
+            "handling-errors",
+            "server-sent-events"
           ],
-          "first_rank": 7,
+          "first_rank": 3,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1429,
-          "ndcg_at_10": 0.3333
+          "hit_at_5": true,
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h12",
@@ -6311,15 +7901,15 @@
             "path-operation-configuration"
           ],
           "top3_docs": [
-            "metadata",
             "path-operation-configuration",
-            "response-model"
+            "metadata",
+            "body"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h13",
@@ -6330,8 +7920,8 @@
           ],
           "top3_docs": [
             "query-param-models",
-            "request-form-models",
-            "header-param-models"
+            "header-param-models",
+            "request-form-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6347,15 +7937,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "header-param-models",
             "server-sent-events",
+            "header-param-models",
             "sql-databases"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h15",
@@ -6367,13 +7957,13 @@
           "top3_docs": [
             "body",
             "response-model",
-            "header-param-models"
+            "schema-extra-example"
           ],
-          "first_rank": 6,
+          "first_rank": 5,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h16",
@@ -6385,7 +7975,7 @@
           "top3_docs": [
             "query-params",
             "request-form-models",
-            "query-params-str-validations"
+            "query-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6402,8 +7992,8 @@
           ],
           "top3_docs": [
             "request-form-models",
-            "body-updates",
-            "extra-models"
+            "extra-models",
+            "request-forms"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6421,7 +8011,7 @@
           "top3_docs": [
             "header-param-models",
             "header-params",
-            "query-param-models"
+            "extra-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6440,13 +8030,13 @@
           "top3_docs": [
             "response-model",
             "first-steps",
-            "header-param-models"
+            "body"
           ],
           "first_rank": 4,
           "hit_at_1": false,
           "hit_at_5": true,
           "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4825
+          "ndcg_at_10": 0.4575
         },
         {
           "id": "h20",
@@ -6475,14 +8065,14 @@
           ],
           "top3_docs": [
             "first-steps",
-            "cors",
-            "handling-errors"
+            "request-forms",
+            "response-status-code"
           ],
-          "first_rank": 2,
+          "first_rank": 4,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
         },
         {
           "id": "h22",
@@ -6494,7 +8084,7 @@
           "top3_docs": [
             "background-tasks",
             "middleware",
-            "first-steps"
+            "path-params"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6510,9 +8100,9 @@
             "extra-data-types"
           ],
           "top3_docs": [
-            "first-steps",
-            "response-model",
-            "schema-extra-example"
+            "schema-extra-example",
+            "body-fields",
+            "body"
           ],
           "first_rank": null,
           "hit_at_1": false,
@@ -6528,15 +8118,15 @@
             "query-params-str-validations"
           ],
           "top3_docs": [
-            "query-params-str-validations",
             "query-param-models",
-            "query-params"
+            "query-params",
+            "query-params-str-validations"
           ],
-          "first_rank": 1,
-          "hit_at_1": true,
+          "first_rank": 3,
+          "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 1,
-          "ndcg_at_10": 1
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
         },
         {
           "id": "h25",
@@ -6584,7 +8174,7 @@
           "top3_docs": [
             "extra-models",
             "request-form-models",
-            "sql-databases"
+            "header-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6602,7 +8192,7 @@
           "top3_docs": [
             "query-params-str-validations",
             "query-param-models",
-            "body"
+            "path-params-numeric-validations"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -6619,7 +8209,7 @@
           ],
           "top3_docs": [
             "header-param-models",
-            "query-params-str-validations",
+            "body-nested-models",
             "request-form-models"
           ],
           "first_rank": 3,
@@ -6655,7 +8245,7 @@
           ],
           "top3_docs": [
             "testing",
-            "sql-databases",
+            "cors",
             "first-steps"
           ],
           "first_rank": 1,
@@ -6673,14 +8263,14 @@
           ],
           "top3_docs": [
             "response-model",
-            "query-params-str-validations",
-            "body-fields"
+            "path-operation-configuration",
+            "query-params-str-validations"
           ],
-          "first_rank": 10,
+          "first_rank": 7,
           "hit_at_1": false,
           "hit_at_5": false,
-          "mrr_at_10": 0.1,
-          "ndcg_at_10": 0.2891
+          "mrr_at_10": 0.1429,
+          "ndcg_at_10": 0.3333
         },
         {
           "id": "h33",
@@ -6709,7 +8299,7 @@
           ],
           "top3_docs": [
             "frontend",
-            "bigger-applications",
+            "path-operation-configuration",
             "handling-errors"
           ],
           "first_rank": 1,
@@ -6764,7 +8354,7 @@
           "top3_docs": [
             "stream-json-lines",
             "server-sent-events",
-            "handling-errors"
+            "header-params"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -6798,15 +8388,14 @@
             "stream-json-lines"
           ],
           "top3_docs": [
-            "handling-errors",
             "stream-json-lines",
-            "header-param-models"
+            "handling-errors"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h40",
@@ -6829,61 +8418,25 @@
       ]
     },
     {
-      "method": "hybrid",
+      "method": "rrf",
       "strategy": "sentence",
       "chunks": 690,
-      "recall_at_1": 0.725,
-      "recall_at_5": 0.925,
-      "mrr_at_10": 0.8182,
-      "ndcg_at_10": 0.8632,
-      "p50_ms": 1.605,
-      "p95_ms": 3.499,
+      "recall_at_1": 0.75,
+      "recall_at_5": 0.975,
+      "mrr_at_10": 0.8332,
+      "ndcg_at_10": 0.8748,
+      "p50_ms": 0.481,
+      "p95_ms": 0.554,
       "by_category": {
         "heldout": {
           "count": 40,
-          "recall_at_1": 0.725,
-          "recall_at_5": 0.925,
-          "mrr_at_10": 0.8182,
-          "ndcg_at_10": 0.8632
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.975,
+          "mrr_at_10": 0.8332,
+          "ndcg_at_10": 0.8748
         }
       },
       "misses_at_5": [
-        {
-          "id": "h15",
-          "category": "heldout",
-          "query": "Query default_factory typing excludes Pydantic data-aware factories",
-          "expected_docs": [
-            "query-params-str-validations"
-          ],
-          "top3_docs": [
-            "body",
-            "response-model",
-            "schema-extra-example"
-          ],
-          "first_rank": 6,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
-        },
-        {
-          "id": "h23",
-          "category": "heldout",
-          "query": "Docs: Extra Data Types example REST endpoint improvement",
-          "expected_docs": [
-            "extra-data-types"
-          ],
-          "top3_docs": [
-            "schema-extra-example",
-            "body-fields",
-            "body-multiple-params"
-          ],
-          "first_rank": 6,
-          "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
-        },
         {
           "id": "h32",
           "category": "heldout",
@@ -6892,8 +8445,8 @@
             "handling-errors"
           ],
           "top3_docs": [
-            "body-fields",
             "first-steps",
+            "body-fields",
             "query-params-str-validations"
           ],
           "first_rank": 7,
@@ -6949,13 +8502,13 @@
           "top3_docs": [
             "query-params",
             "path-params-numeric-validations",
-            "query-params-str-validations"
+            "query-param-models"
           ],
-          "first_rank": 3,
+          "first_rank": 4,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
         },
         {
           "id": "h04",
@@ -7002,14 +8555,14 @@
           ],
           "top3_docs": [
             "query-params-str-validations",
-            "cookie-param-models",
-            "query-param-models"
+            "query-param-models",
+            "cookie-param-models"
           ],
-          "first_rank": 3,
+          "first_rank": 2,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.3333,
-          "ndcg_at_10": 0.5
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         },
         {
           "id": "h07",
@@ -7021,7 +8574,7 @@
           "top3_docs": [
             "server-sent-events",
             "header-param-models",
-            "stream-json-lines"
+            "schema-extra-example"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7074,8 +8627,8 @@
           ],
           "top3_docs": [
             "encoder",
-            "stream-json-lines",
-            "server-sent-events"
+            "server-sent-events",
+            "stream-json-lines"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7091,15 +8644,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "response-model",
             "server-sent-events",
-            "query-params-str-validations"
+            "query-params-str-validations",
+            "response-model"
           ],
-          "first_rank": 2,
-          "hit_at_1": false,
+          "first_rank": 1,
+          "hit_at_1": true,
           "hit_at_5": true,
-          "mrr_at_10": 0.5,
-          "ndcg_at_10": 0.6309
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
         },
         {
           "id": "h12",
@@ -7129,7 +8682,7 @@
           "top3_docs": [
             "query-param-models",
             "cookie-param-models",
-            "request-form-models"
+            "header-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7147,7 +8700,7 @@
           "top3_docs": [
             "server-sent-events",
             "header-param-models",
-            "query-param-models"
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7167,11 +8720,11 @@
             "response-model",
             "schema-extra-example"
           ],
-          "first_rank": 6,
+          "first_rank": 5,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h16",
@@ -7182,8 +8735,8 @@
           ],
           "top3_docs": [
             "query-params",
-            "cookie-params",
-            "query-param-models"
+            "query-param-models",
+            "header-params"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7236,15 +8789,15 @@
             "server-sent-events"
           ],
           "top3_docs": [
-            "header-param-models",
             "response-model",
-            "schema-extra-example"
+            "schema-extra-example",
+            "header-param-models"
           ],
-          "first_rank": 4,
+          "first_rank": 5,
           "hit_at_1": false,
           "hit_at_5": true,
-          "mrr_at_10": 0.25,
-          "ndcg_at_10": 0.4575
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.4306
         },
         {
           "id": "h20",
@@ -7292,7 +8845,7 @@
           "top3_docs": [
             "background-tasks",
             "middleware",
-            "testing"
+            "index"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7310,13 +8863,13 @@
           "top3_docs": [
             "schema-extra-example",
             "body-fields",
-            "body-multiple-params"
+            "body"
           ],
-          "first_rank": 6,
+          "first_rank": 5,
           "hit_at_1": false,
-          "hit_at_5": false,
-          "mrr_at_10": 0.1667,
-          "ndcg_at_10": 0.3562
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
         },
         {
           "id": "h24",
@@ -7346,7 +8899,7 @@
           "top3_docs": [
             "frontend",
             "static-files",
-            "testing"
+            "server-sent-events"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7363,8 +8916,7 @@
           ],
           "top3_docs": [
             "extra-models",
-            "response-model",
-            "extra-data-types"
+            "response-model"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7400,7 +8952,7 @@
           "top3_docs": [
             "query-params-str-validations",
             "query-param-models",
-            "body-fields"
+            "handling-errors"
           ],
           "first_rank": 2,
           "hit_at_1": false,
@@ -7418,7 +8970,7 @@
           "top3_docs": [
             "request-form-models",
             "header-param-models",
-            "query-param-models"
+            "body-nested-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7470,8 +9022,8 @@
             "handling-errors"
           ],
           "top3_docs": [
-            "body-fields",
             "first-steps",
+            "body-fields",
             "query-params-str-validations"
           ],
           "first_rank": 7,
@@ -7544,7 +9096,7 @@
           "top3_docs": [
             "sql-databases",
             "extra-models",
-            "cookie-param-models"
+            "query-param-models"
           ],
           "first_rank": 1,
           "hit_at_1": true,
@@ -7623,6 +9175,768 @@
           "hit_at_5": true,
           "mrr_at_10": 0.3333,
           "ndcg_at_10": 0.5
+        }
+      ]
+    },
+    {
+      "method": "hybrid",
+      "strategy": "sentence",
+      "chunks": 690,
+      "recall_at_1": 0.75,
+      "recall_at_5": 0.975,
+      "mrr_at_10": 0.835,
+      "ndcg_at_10": 0.8754,
+      "p50_ms": 0.482,
+      "p95_ms": 0.61,
+      "by_category": {
+        "heldout": {
+          "count": 40,
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.975,
+          "mrr_at_10": 0.835,
+          "ndcg_at_10": 0.8754
+        }
+      },
+      "misses_at_5": [
+        {
+          "id": "h32",
+          "category": "heldout",
+          "query": "How to add Custom Error that are properly converted in the OpenAPI schema? (missing `detail` prop in `response`)",
+          "expected_docs": [
+            "handling-errors"
+          ],
+          "top3_docs": [
+            "response-model",
+            "first-steps",
+            "body-fields"
+          ],
+          "first_rank": 6,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
+        }
+      ],
+      "per_query": [
+        {
+          "id": "h01",
+          "category": "heldout",
+          "query": "jsonable_encoder returns bytes for a compiled bytes regex, causing json.dumps to fail",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "testing",
+            "stream-json-lines"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h02",
+          "category": "heldout",
+          "query": "on_startup handlers run twice on routers included with include_router() (minimal reproduction for #13073)",
+          "expected_docs": [
+            "bigger-applications"
+          ],
+          "top3_docs": [
+            "bigger-applications",
+            "frontend"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h03",
+          "category": "heldout",
+          "query": "Reusing the same `Query(None)` across routes causes a 422 depending on registration order",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params",
+            "query-param-models",
+            "path-params-numeric-validations"
+          ],
+          "first_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
+        },
+        {
+          "id": "h04",
+          "category": "heldout",
+          "query": "app.frontend() fallback depends on the order of repeated Accept headers",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "middleware",
+            "header-params"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h05",
+          "category": "heldout",
+          "query": "`tuple[bytes, ...]` with `File()` returns 422 instead of converting uploaded files to bytes",
+          "expected_docs": [
+            "request-files"
+          ],
+          "top3_docs": [
+            "request-files",
+            "request-forms-and-files",
+            "extra-data-types"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h06",
+          "category": "heldout",
+          "query": "get_openapi() raises KeyError when an app has more than 128 query parameter models (lru_cache maxsize in get_cached_model_fields)",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "query-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h07",
+          "category": "heldout",
+          "query": "OpenAPI misrepresents SSE routes that yield both typed data and `ServerSentEvent`",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "schema-extra-example",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h08",
+          "category": "heldout",
+          "query": "Support datetime.tzinfo and zoneinfo.ZoneInfo in jsonable_encoder",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "stream-json-lines",
+            "server-sent-events"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h09",
+          "category": "heldout",
+          "query": "pydantic form validation if a file is included in the form",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "request-files",
+            "path-params"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h10",
+          "category": "heldout",
+          "query": "Should jsonable_encoder provide a clearer error for non-UTF-8 bytes?",
+          "expected_docs": [
+            "encoder"
+          ],
+          "top3_docs": [
+            "encoder",
+            "server-sent-events",
+            "stream-json-lines"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h11",
+          "category": "heldout",
+          "query": "Should explicit None in ServerSentEvent data serialize as JSON null?",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "body",
+            "query-params-str-validations"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h12",
+          "category": "heldout",
+          "query": "functools.partial endpoint description issue: docs show the partial docstring",
+          "expected_docs": [
+            "path-operation-configuration"
+          ],
+          "top3_docs": [
+            "path-operation-configuration",
+            "metadata",
+            "body-updates"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h13",
+          "category": "heldout",
+          "query": "Clarify extra=\"forbid\" behavior with multiple query parameter models",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "query-param-models",
+            "cookie-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h14",
+          "category": "heldout",
+          "query": "ServerSentEvent(data=BaseModel) ignores field aliases (by_alias=True) and response_model_* serialization options",
+          "expected_docs": [
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "header-param-models",
+            "response-model"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h15",
+          "category": "heldout",
+          "query": "Query default_factory typing excludes Pydantic data-aware factories",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "body",
+            "response-model",
+            "schema-extra-example"
+          ],
+          "first_rank": 5,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.2,
+          "ndcg_at_10": 0.3869
+        },
+        {
+          "id": "h16",
+          "category": "heldout",
+          "query": "Recommended way to define optional parameters",
+          "expected_docs": [
+            "query-params"
+          ],
+          "top3_docs": [
+            "query-params",
+            "header-params",
+            "cookie-params"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h17",
+          "category": "heldout",
+          "query": "Union of form models picks the wrong model when one has an omitted `bool` field (since 0.153.0)",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "request-form-models",
+            "extra-models",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h18",
+          "category": "heldout",
+          "query": "Header model aliases with uppercase characters are treated as extra headers",
+          "expected_docs": [
+            "header-param-models"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "header-params",
+            "query-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h19",
+          "category": "heldout",
+          "query": "Explicit `response_model` is ignored on streaming endpoints (JSONL & SSE), bypassing field exclusion and leaving empty OpenAPI `itemSchema`",
+          "expected_docs": [
+            "stream-json-lines",
+            "server-sent-events"
+          ],
+          "top3_docs": [
+            "response-model",
+            "schema-extra-example",
+            "server-sent-events"
+          ],
+          "first_rank": 3,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.3333,
+          "ndcg_at_10": 0.5
+        },
+        {
+          "id": "h20",
+          "category": "heldout",
+          "query": "Improve typing for openapi_tags",
+          "expected_docs": [
+            "metadata"
+          ],
+          "top3_docs": [
+            "metadata",
+            "path-operation-configuration",
+            "extra-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h21",
+          "category": "heldout",
+          "query": "I can't send requests from my Javascript script to my FastAPI backend.",
+          "expected_docs": [
+            "cors"
+          ],
+          "top3_docs": [
+            "cors",
+            "frontend",
+            "response-status-code"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h22",
+          "category": "heldout",
+          "query": "How to handle long-running background tasks: FastAPI BackgroundTasks vs Celery?",
+          "expected_docs": [
+            "background-tasks"
+          ],
+          "top3_docs": [
+            "background-tasks",
+            "middleware",
+            "frontend"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h23",
+          "category": "heldout",
+          "query": "Docs: Extra Data Types example REST endpoint improvement",
+          "expected_docs": [
+            "extra-data-types"
+          ],
+          "top3_docs": [
+            "body-fields",
+            "schema-extra-example",
+            "body"
+          ],
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
+        },
+        {
+          "id": "h24",
+          "category": "heldout",
+          "query": "Query list params using TypeAliasType only keep the last value",
+          "expected_docs": [
+            "query-params-str-validations"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "query-params",
+            "body-nested-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h25",
+          "category": "heldout",
+          "query": "app.frontend()'s fallback existence check (_fallback_file_exists) blocks the event loop with synchronous I/O",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "testing",
+            "handling-errors"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h26",
+          "category": "heldout",
+          "query": "Clarify Union documentation for response_model in python 3.10+",
+          "expected_docs": [
+            "extra-models"
+          ],
+          "top3_docs": [
+            "extra-models",
+            "response-model",
+            "extra-data-types"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h27",
+          "category": "heldout",
+          "query": "Docs: User Guide - Extra Models - Union or anyOf possible example code mistake",
+          "expected_docs": [
+            "extra-models"
+          ],
+          "top3_docs": [
+            "extra-models",
+            "request-form-models",
+            "header-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h28",
+          "category": "heldout",
+          "query": "ValidationError on query param model with list-field and AliasChoices",
+          "expected_docs": [
+            "query-param-models"
+          ],
+          "top3_docs": [
+            "query-params-str-validations",
+            "query-param-models",
+            "header-param-models"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h29",
+          "category": "heldout",
+          "query": "PEP 695 list aliases in form models are parsed as scalar values",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "header-param-models",
+            "query-param-models",
+            "body-nested-models"
+          ],
+          "first_rank": 4,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.25,
+          "ndcg_at_10": 0.4307
+        },
+        {
+          "id": "h30",
+          "category": "heldout",
+          "query": "Docs idea: CORS section for browser extension origins (allow_origin_regex)",
+          "expected_docs": [
+            "cors"
+          ],
+          "top3_docs": [
+            "cors",
+            "middleware",
+            "first-steps"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h31",
+          "category": "heldout",
+          "query": "docs: Broken link in the `TestClient.auth` reference",
+          "expected_docs": [
+            "testing"
+          ],
+          "top3_docs": [
+            "testing",
+            "sql-databases",
+            "first-steps"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h32",
+          "category": "heldout",
+          "query": "How to add Custom Error that are properly converted in the OpenAPI schema? (missing `detail` prop in `response`)",
+          "expected_docs": [
+            "handling-errors"
+          ],
+          "top3_docs": [
+            "response-model",
+            "first-steps",
+            "body-fields"
+          ],
+          "first_rank": 6,
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "mrr_at_10": 0.1667,
+          "ndcg_at_10": 0.3562
+        },
+        {
+          "id": "h33",
+          "category": "heldout",
+          "query": "Invalid `contact`/`license_info` URL fails lazily at first /openapi.json request, not at app construction — confusing traceback",
+          "expected_docs": [
+            "metadata"
+          ],
+          "top3_docs": [
+            "metadata",
+            "first-steps",
+            "schema-extra-example"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h34",
+          "category": "heldout",
+          "query": "app.frontend() with fallback=\"index.html\" returns 404 for client side routes that have a dot in the last path segment (like /users/john.doe or /v/1.2.3)",
+          "expected_docs": [
+            "frontend"
+          ],
+          "top3_docs": [
+            "frontend",
+            "static-files",
+            "path-operation-configuration"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h35",
+          "category": "heldout",
+          "query": "Docs: Cookie parameter, note about JS error may be outdated",
+          "expected_docs": [
+            "cookie-params"
+          ],
+          "top3_docs": [
+            "cookie-params",
+            "cookie-param-models",
+            "response-status-code"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h36",
+          "category": "heldout",
+          "query": "Clarify SQLModel Session cleanup",
+          "expected_docs": [
+            "sql-databases"
+          ],
+          "top3_docs": [
+            "sql-databases",
+            "extra-models",
+            "query-param-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h37",
+          "category": "heldout",
+          "query": "JSONL streaming responses miss the anti-buffering headers (Cache-Control, X-Accel-Buffering) that SSE sets",
+          "expected_docs": [
+            "stream-json-lines"
+          ],
+          "top3_docs": [
+            "server-sent-events",
+            "stream-json-lines",
+            "header-params"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
+        },
+        {
+          "id": "h38",
+          "category": "heldout",
+          "query": "Having trouble parsing form data sent with content type text/html",
+          "expected_docs": [
+            "request-forms"
+          ],
+          "top3_docs": [
+            "request-forms",
+            "request-files",
+            "request-form-models"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h39",
+          "category": "heldout",
+          "query": "Using the new JSON lines streaming feature, is there a way to raise an exception before starting the stream (e.g. return a 400 status instead of 200)?",
+          "expected_docs": [
+            "stream-json-lines"
+          ],
+          "top3_docs": [
+            "stream-json-lines",
+            "handling-errors",
+            "server-sent-events"
+          ],
+          "first_rank": 1,
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "mrr_at_10": 1,
+          "ndcg_at_10": 1
+        },
+        {
+          "id": "h40",
+          "category": "heldout",
+          "query": "Let a \"form\" pydantic model use `exclude=True` to not display that field in the docs",
+          "expected_docs": [
+            "request-form-models"
+          ],
+          "top3_docs": [
+            "response-model",
+            "request-form-models",
+            "body-updates"
+          ],
+          "first_rank": 2,
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "mrr_at_10": 0.5,
+          "ndcg_at_10": 0.6309
         }
       ]
     }
