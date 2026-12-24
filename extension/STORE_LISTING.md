@@ -1,6 +1,6 @@
 # Recall — Chrome Web Store Listing & Submission Guide
 
-Ready-to-paste copy and review answers for submitting `recall-extension-v0.1.0.zip` on the Chrome Web Store Developer Dashboard.
+Ready-to-paste copy and review answers for submitting `recall-extension-v0.2.0.zip` on the Chrome Web Store Developer Dashboard.
 
 ## Store Listing Fields
 
@@ -57,6 +57,6 @@ Standard browser history only matches page titles and URLs. If you remember read
    npm test
    npm run package
    ```
-2. Upload `extension/recall-extension-v0.1.0.zip` to the Chrome Web Store Developer Dashboard.
+2. Upload `extension/recall-extension-v0.2.0.zip` to the Chrome Web Store Developer Dashboard.
 3. Attach store screenshots (`1280×800` or `640×400`) and the `128×128` icon (`extension/public/icons/icon-128.png`).
 4. Paste the Privacy Policy URL (`https://github.com/amxson/recall/blob/main/PRIVACY.md`) after pushing `PRIVACY.md` to `main`.

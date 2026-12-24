@@ -17,7 +17,7 @@ Service Worker (service_worker.ts)   ← stateless, survives MV3 idle suspension
   │  chrome.offscreen.createDocument
   ▼
 Offscreen Document (offscreen.html / runtime.ts)
-  ├─ recall-wasm (BM25 + brute-force L2 cosine + RRF k=60)
+  ├─ recall-wasm (BM25 + brute-force L2 cosine + score fusion)
   ├─ @huggingface/transformers (Xenova/all-MiniLM-L6-v2, q8, local ort-wasm)
   └─ IndexedDB snapshot store (storage/idb.ts)
 ```
@@ -50,7 +50,7 @@ npm run build
 npm run typecheck
 npm test
 
-# Optional: verify MV3 assets and produce recall-extension-v0.1.0.zip
+# Optional: verify MV3 assets and produce recall-extension-v0.2.0.zip
 npm run package
 ```
 
@@ -59,8 +59,8 @@ To install locally in Chrome:
 2. Click **Load unpacked** and select `extension/dist`.
 3. Visit any documentation page or article, press `Alt+K`, and click **Save this page**.
 
-## Known v0.1 Limitations
+## Known Limitations
 
 - Saving starts when you click **Save this page**. Indexing then runs in the background, and you can keep searching while it completes.
-- Best suited for readable documentation pages and articles. PDFs, login-walled web apps, and canvas-rendered SPAs are out of scope for v0.1.
+- Best suited for readable documentation pages and articles. PDFs, login-walled web apps, and canvas-rendered SPAs are out of scope for now.
 - First-time semantic indexing downloads `~22.6 MB` of quantized MiniLM weights (cached locally thereafter); **Keyword** mode works immediately with zero model load.

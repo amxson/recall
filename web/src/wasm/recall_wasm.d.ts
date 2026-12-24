@@ -9,8 +9,12 @@ export class WasmRecallIndex {
     constructor(embedding_dim: number);
     remove_by_url(url: string): boolean;
     remove_document(doc_id: string): boolean;
-    search_hybrid_json(query: string, query_embedding: Float32Array | number[], top_k: number, rrf_k?: number | null): string;
+    search_hybrid_json(query: string, query_embedding: Float32Array | number[], top_k: number, keyword_weight?: number | null): string;
     search_keyword_json(query: string, top_k: number): string;
+    /**
+     * Reciprocal Rank Fusion baseline, used by the benchmark.
+     */
+    search_rrf_json(query: string, query_embedding: Float32Array | number[], top_k: number, rrf_k?: number | null): string;
     search_semantic_json(query_embedding: Float32Array | number[], top_k: number): string;
     stats_json(): string;
     to_json(): string;
@@ -25,6 +29,12 @@ export function chunk_text_json(text: string, strategy: string): string;
 
 export function core_version(): string;
 
+/**
+ * Returns the texts to embed for a page's chunks, in order, as a JSON array of strings.
+ * Uses the same title + heading + body layout that BM25 indexes.
+ */
+export function embedding_texts_json(title: string, chunks_json: string): string;
+
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
@@ -32,6 +42,7 @@ export interface InitOutput {
     readonly __wbg_wasmrecallindex_free: (a: number, b: number) => void;
     readonly chunk_text_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly core_version: () => [number, number];
+    readonly embedding_texts_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly wasmrecallindex_from_json: (a: number, b: number) => [number, number, number];
     readonly wasmrecallindex_list_documents_json: (a: number) => [number, number, number, number];
     readonly wasmrecallindex_new: (a: number) => [number, number, number];
@@ -39,6 +50,7 @@ export interface InitOutput {
     readonly wasmrecallindex_remove_document: (a: number, b: number, c: number) => number;
     readonly wasmrecallindex_search_hybrid_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
     readonly wasmrecallindex_search_keyword_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly wasmrecallindex_search_rrf_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
     readonly wasmrecallindex_search_semantic_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly wasmrecallindex_stats_json: (a: number) => [number, number, number, number];
     readonly wasmrecallindex_to_json: (a: number) => [number, number, number, number];

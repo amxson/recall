@@ -41,7 +41,7 @@ export interface CategoryScore {
 }
 
 export interface BenchmarkRow {
-  method: "bm25" | "vector" | "hybrid";
+  method: "bm25" | "vector" | "rrf" | "hybrid";
   strategy: "fixed" | "heading" | "sentence";
   chunks: number;
   recall_at_1: number;
@@ -83,6 +83,7 @@ export interface BenchmarkBundle {
     model: string;
     dtype: string;
     rrf_k: number;
+    keyword_weight: number;
     node: string;
     platform: string;
     cpu: string;

@@ -67,9 +67,9 @@ if (existsSync(benchSrc)) {
     summary_table: full.summary_table,
     head_to_head_heading: full.head_to_head_heading,
     criterion_native: [
-      { passages: 500, bm25_ms: 0.124, cosine_ms: 0.419, hybrid_ms: 0.534 },
-      { passages: 2000, bm25_ms: 0.314, cosine_ms: 1.363, hybrid_ms: 1.765 },
-      { passages: 5000, bm25_ms: 0.419, cosine_ms: 2.655, hybrid_ms: 3.926 },
+      { passages: 500, bm25_ms: 0.049, cosine_ms: 0.131, hybrid_ms: 0.197 },
+      { passages: 2000, bm25_ms: 0.169, cosine_ms: 0.569, hybrid_ms: 0.797 },
+      { passages: 5000, bm25_ms: 0.394, cosine_ms: 1.548, hybrid_ms: 2.024 },
     ],
   };
   writeFileSync(

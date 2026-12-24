@@ -1,6 +1,6 @@
 # Recall Evaluation Protocol
 
-This directory holds the frozen corpus definition, evaluation queries, and benchmark scripts used to measure keyword (BM25), semantic (vector cosine), and hybrid (RRF) retrieval across chunking strategies.
+This directory holds the frozen corpus definition, evaluation queries, and benchmark scripts used to measure keyword (BM25), semantic (vector cosine), RRF, and hybrid (weighted score fusion) retrieval across chunking strategies.
 
 ## Frozen Corpus
 
@@ -39,10 +39,24 @@ The author-written queries can saturate recall on a 40-doc corpus, so `eval/quer
   - [#16169](https://github.com/fastapi/fastapi/discussions/16169): `response-model` to `extra-models`, which has the section on `Union` in `response_model`.
 - **Order of work:** The mappings in `eval/heldout_mapping_review.csv` were committed before the benchmark was first run on this set.
 
-Run either query set with `--queries`:
+## Tuning Set (`eval/queries.tuning.jsonl`)
+
+134 question titles from Stack Overflow, taken verbatim. Ranking changes are chosen here so the held-out set stays a fair test.
+
+- **Selection:** Titles come from the 700 highest-voted questions tagged `fastapi`, read in that order, keeping those that one to three of the 40 tutorial pages clearly cover. None of them appears in the held-out set.
+- **Labels:** Made with an AI assistant before any search was run on them, and not rechecked by a second pass, so expect some wrong ones.
+- **What it decided:** score fusion over RRF, and adding page titles to passages. Weights from 0.4 to 0.6 scored about the same, so the weight stayed at 0.5. Plural stemming and a longer stopword list were tried and left out because they gained little.
+- **Attribution:** Titles are by Stack Overflow users under [CC BY-SA](https://stackoverflow.com/help/licensing). Each row links to its question.
+
+The held-out set was run once after these choices were committed. Its earlier totals for RRF were already known at that point, so it was not a blind test, but its individual results were not used.
+
+## Running
+
+Pick a query set with `--queries`:
 
 ```bash
 node eval/run_benchmark.mjs --queries eval/queries.jsonl
+node eval/run_benchmark.mjs --queries eval/queries.tuning.jsonl
 node eval/run_benchmark.mjs --queries eval/queries.heldout.jsonl
 ```
 

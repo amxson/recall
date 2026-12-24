@@ -174,7 +174,7 @@ export default function App() {
             <div className="brand-row">
               <span className="dot" aria-hidden="true" />
               <span className="brand-name">Recall</span>
-              <span className="version-tag">Rust → WASM · v0.1</span>
+              <span className="version-tag">Rust → WASM · v0.2</span>
             </div>
             <p className="brand-sub">
               Search a built-in collection of 40 FastAPI docs. Add Recall to Chrome to save and search your own pages.
@@ -381,15 +381,29 @@ export default function App() {
                   {handle.benchmarks.corpus.tag} docs
                 </strong>{" "}
                 ({handle.benchmarks.corpus.total_words.toLocaleString()} words) using{" "}
-                <strong>{handle.benchmarks.queries.count} queries</strong> authored before running
-                any ranking code ({handle.benchmarks.environment.model},{" "}
-                {handle.benchmarks.environment.dtype}, RRF k={handle.benchmarks.environment.rrf_k}).
+                <strong>{handle.benchmarks.queries.count} queries</strong> written for this
+                project ({handle.benchmarks.environment.model},{" "}
+                {handle.benchmarks.environment.dtype}). Hybrid is what Recall ships. RRF (k=
+                {handle.benchmarks.environment.rrf_k}) is the older method, kept as a baseline.
+              </p>
+              <p>
+                Real questions are harder. On 40 titles from FastAPI&rsquo;s GitHub Discussions,
+                hybrid with heading chunks puts the right page first 70.0% of the time and BM25
+                75.0%.{" "}
+                <a
+                  href="https://github.com/amxson/recall#held-out-questions"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  See the held-out results
+                </a>
+                .
               </p>
             </div>
 
             <div className="card-block">
               <div className="block-head">
-                <h3>All 9 Configurations (Method × Chunker)</h3>
+                <h3>All 12 Configurations (Method × Chunker)</h3>
                 <span className="mono-note">
                   Host: {handle.benchmarks.environment.cpu} · {handle.benchmarks.environment.node}
                 </span>
@@ -446,14 +460,12 @@ export default function App() {
 
             <div className="two-col">
               <div className="card-block">
-                <h3>Key Surprising Finding: Fixed vs. Heading Chunking</h3>
+                <h3>Fixed vs. Heading Chunks</h3>
                 <p className="prose">
-                  Fixed-size 140-word windows (<code>298</code> chunks) beat heading-aware (
-                  <code>430</code> chunks, MRR <code>0.970</code> vs <code>0.937</code>) and
-                  sentence-window (<code>690</code> chunks, <code>0.903</code>). FastAPI docs have
-                  many short 1–2 sentence sub-headings that leave MiniLM context-starved, whereas
-                  heading-aware trades ~0.03 MRR for cleaner section titles when jumping back to a
-                  page in the extension.
+                  Fixed 140-word chunks rank slightly better (MRR <code>0.990</code>) than
+                  heading-aware ones (<code>0.970</code>) and sentence windows (<code>0.947</code>),
+                  because many FastAPI sections are only a sentence or two long. Recall still uses
+                  heading chunks, since they give cleaner section titles to jump back to.
                 </p>
                 <div className="h2h-stats">
                   <div className="stat-box">
@@ -479,8 +491,8 @@ export default function App() {
                 <h3>Native Rust Scaling (criterion, 384d)</h3>
                 <p className="prose">
                   Why brute-force contiguous cosine instead of HNSW: even at 5,000 passages (~500
-                  saved docs), exact dot-product + BM25 + RRF runs under 4 ms with zero graph
-                  index overhead.
+                  saved docs), exact dot product, BM25 and score fusion take about 2 ms with no graph
+                  index to maintain.
                 </p>
                 <table>
                   <thead>

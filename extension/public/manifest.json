@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Recall",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local-first hybrid search for pages you have read. Powered by Rust/WASM and on-device embeddings.",
   "homepage_url": "https://github.com/amxson/recall",
   "icons": {
