@@ -21,7 +21,8 @@ async function ensureOffscreenDocument(): Promise<void> {
       contextTypes: [chrome.runtime.ContextType.OFFSCREEN_DOCUMENT],
       documentUrls: [offscreenUrl],
     });
-    if (existing.length > 0) {
+    // The document is listed as soon as creation starts, before it can receive messages
+    if (existing.length > 0 && !creatingOffscreen) {
       return;
     }
   }

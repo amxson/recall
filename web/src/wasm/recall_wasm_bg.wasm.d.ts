@@ -4,6 +4,7 @@ export const memory: WebAssembly.Memory;
 export const __wbg_wasmrecallindex_free: (a: number, b: number) => void;
 export const chunk_text_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const core_version: () => [number, number];
+export const embedding_texts_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const wasmrecallindex_from_json: (a: number, b: number) => [number, number, number];
 export const wasmrecallindex_list_documents_json: (a: number) => [number, number, number, number];
 export const wasmrecallindex_new: (a: number) => [number, number, number];
@@ -11,6 +12,7 @@ export const wasmrecallindex_remove_by_url: (a: number, b: number, c: number) =>
 export const wasmrecallindex_remove_document: (a: number, b: number, c: number) => number;
 export const wasmrecallindex_search_hybrid_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
 export const wasmrecallindex_search_keyword_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+export const wasmrecallindex_search_rrf_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
 export const wasmrecallindex_search_semantic_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const wasmrecallindex_stats_json: (a: number) => [number, number, number, number];
 export const wasmrecallindex_to_json: (a: number) => [number, number, number, number];

@@ -6,6 +6,17 @@ type EmbedderFn = (
   opts: { pooling: "mean"; normalize: boolean }
 ) => Promise<{ data: Float32Array }>;
 
+interface CompactBinaryMeta {
+  dim: number;
+  documents: {
+    doc_id: string;
+    url: string;
+    title: string;
+    saved_at_ms: number;
+    chunks: { chunk_index: number; heading: string | null; text: string; anchor_phrase: string }[];
+  }[];
+}
+
 let embedderPromise: Promise<EmbedderFn> | null = null;
 
 async function getBrowserEmbedder(
@@ -49,27 +60,153 @@ export interface DemoEngineHandle {
   loadMs: number;
 }
 
-export async function loadDemoEngine(): Promise<DemoEngineHandle> {
+async function readResponseWithProgress(
+  res: Response,
+  onProgress?: (pct: number) => void
+): Promise<Uint8Array> {
+  const total = Number(res.headers.get("content-length") ?? 0);
+  if (!res.body || !total) {
+    const buf = new Uint8Array(await res.arrayBuffer());
+    onProgress?.(85);
+    return buf;
+  }
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.byteLength;
+    onProgress?.(Math.min(85, Math.round((received / total) * 85)));
+  }
+  const out = new Uint8Array(received);
+  let offset = 0;
+  for (const part of chunks) {
+    out.set(part, offset);
+    offset += part.byteLength;
+  }
+  return out;
+}
+
+async function gunzipBytes(compressed: Uint8Array): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream === "undefined") {
+    throw new Error("DecompressionStream unavailable");
+  }
+  const copy = new Uint8Array(compressed.byteLength);
+  copy.set(compressed);
+  const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).arrayBuffer();
+}
+
+function hydrateBinaryIndex(buffer: ArrayBuffer): WasmRecallIndex {
+  const view = new DataView(buffer);
+  const metaLen = view.getUint32(0, true);
+  const metaBytes = new Uint8Array(buffer, 4, metaLen);
+  const meta = JSON.parse(new TextDecoder().decode(metaBytes)) as CompactBinaryMeta;
+  const headerAndMetaLen = 4 + metaLen;
+  const padLen = (4 - (headerAndMetaLen % 4)) % 4;
+  const vecOffset = headerAndMetaLen + padLen;
+  const allVectors = new Float32Array(buffer, vecOffset);
+
+  const index = new WasmRecallIndex(meta.dim);
+  let floatCursor = 0;
+  for (const doc of meta.documents) {
+    const floatCount = doc.chunks.length * meta.dim;
+    const docVectors = allVectors.subarray(floatCursor, floatCursor + floatCount);
+    floatCursor += floatCount;
+    index.upsert_document(
+      doc.doc_id,
+      doc.url,
+      doc.title,
+      doc.saved_at_ms,
+      JSON.stringify(doc.chunks),
+      docVectors
+    );
+  }
+  return index;
+}
+
+type FetchedIndexPayload =
+  | { kind: "binary"; buffer: ArrayBuffer }
+  | { kind: "json"; text: string };
+
+async function fetchIndexPayload(
+  onProgress?: (pct: number) => void
+): Promise<FetchedIndexPayload> {
+  if (typeof DecompressionStream !== "undefined") {
+    try {
+      const gzRes = await fetch("/data/fastapi-index.bin.gz");
+      if (gzRes.ok) {
+        const bytes = await readResponseWithProgress(gzRes, onProgress);
+        const isGzip = bytes.byteLength >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+        let raw: ArrayBuffer;
+        if (isGzip) {
+          raw = await gunzipBytes(bytes);
+        } else {
+          const copy = new Uint8Array(bytes.byteLength);
+          copy.set(bytes);
+          raw = copy.buffer;
+        }
+        onProgress?.(92);
+        return { kind: "binary", buffer: raw };
+      }
+    } catch {
+      // Fall through to uncompressed binary or JSON snapshot.
+    }
+  }
+
+  try {
+    const binRes = await fetch("/data/fastapi-index.bin");
+    if (binRes.ok) {
+      const bytes = await readResponseWithProgress(binRes, onProgress);
+      onProgress?.(92);
+      const copy = new Uint8Array(bytes.byteLength);
+      copy.set(bytes);
+      return { kind: "binary", buffer: copy.buffer };
+    }
+  } catch {
+    // Fall through to JSON snapshot.
+  }
+
+  const snapRes = await fetch("/data/fastapi-index.json");
+  if (!snapRes.ok) {
+    throw new Error("Failed to load pre-indexed FastAPI demo snapshot.");
+  }
+  const snapshotJson = await snapRes.text();
+  onProgress?.(92);
+  return { kind: "json", text: snapshotJson };
+}
+
+export async function loadDemoEngine(
+  onProgress?: (pct: number) => void
+): Promise<DemoEngineHandle> {
   const t0 = performance.now();
-  const [, snapRes, presetsRes, benchRes] = await Promise.all([
+  onProgress?.(5);
+
+  const [, payload, presetsRes, benchRes] = await Promise.all([
     initWasm(),
-    fetch("/data/fastapi-index.json"),
+    fetchIndexPayload(onProgress),
     fetch("/data/demo-presets.json"),
     fetch("/data/benchmarks.json"),
   ]);
 
-  if (!snapRes.ok || !presetsRes.ok || !benchRes.ok) {
-    throw new Error("Failed to load pre-indexed FastAPI demo bundle.");
+  if (!presetsRes.ok || !benchRes.ok) {
+    throw new Error("Failed to load FastAPI demo presets or benchmark metadata.");
   }
 
-  const [snapshotJson, presets, benchmarks] = await Promise.all([
-    snapRes.text(),
+  const index =
+    payload.kind === "binary"
+      ? hydrateBinaryIndex(payload.buffer)
+      : WasmRecallIndex.from_json(payload.text);
+
+  const [presets, benchmarks] = await Promise.all([
     presetsRes.json() as Promise<DemoPreset[]>,
     benchRes.json() as Promise<BenchmarkBundle>,
   ]);
 
-  const index = WasmRecallIndex.from_json(snapshotJson);
   const stats = JSON.parse(index.stats_json()) as IndexStats;
+  onProgress?.(100);
 
   return {
     index,
@@ -126,7 +263,7 @@ export async function runDemoSearch(
   const raw =
     mode === "semantic"
       ? handle.index.search_semantic_json(queryVec, topK)
-      : handle.index.search_hybrid_json(trimmed, queryVec, topK, 60);
+      : handle.index.search_hybrid_json(trimmed, queryVec, topK);
   const searchMs = performance.now() - tSearch;
 
   return {

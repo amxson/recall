@@ -1,4 +1,4 @@
-import initWasm, { WasmRecallIndex, chunk_text_json, core_version } from "../wasm/recall_wasm";
+import initWasm, { WasmRecallIndex, chunk_text_json, core_version, embedding_texts_json } from "../wasm/recall_wasm";
 import type { ChunkingMode, DocumentSummary, DraftChunk, IndexStats, SearchResult } from "./types";
 
 export const EMBEDDING_DIM = 384;
@@ -15,6 +15,11 @@ export async function ensureWasmReady(wasmUrl?: string | URL): Promise<string> {
 
 export function chunkText(text: string, strategy: ChunkingMode = "heading"): DraftChunk[] {
   return JSON.parse(chunk_text_json(text, strategy)) as DraftChunk[];
+}
+
+/** Texts to embed for a page's passages: page title, section heading, then body. */
+export function embeddingTexts(title: string, chunks: DraftChunk[]): string[] {
+  return JSON.parse(embedding_texts_json(title, JSON.stringify(chunks))) as string[];
 }
 
 export class RecallEngine {
@@ -82,10 +87,10 @@ export class RecallEngine {
     query: string,
     queryEmbedding: Float32Array,
     topK: number = 8,
-    rrfK?: number
+    keywordWeight?: number
   ): SearchResult[] {
     return JSON.parse(
-      this.inner.search_hybrid_json(query, queryEmbedding, topK, rrfK)
+      this.inner.search_hybrid_json(query, queryEmbedding, topK, keywordWeight)
     ) as SearchResult[];
   }
 

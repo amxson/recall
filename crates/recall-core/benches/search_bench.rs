@@ -77,7 +77,7 @@ fn bench_search(c: &mut Criterion) {
             b.iter(|| index.search_semantic(black_box(&query_vec), 10).unwrap());
         });
 
-        group.bench_with_input(BenchmarkId::new("hybrid_rrf", size), &size, |b, _| {
+        group.bench_with_input(BenchmarkId::new("hybrid", size), &size, |b, _| {
             b.iter(|| {
                 index
                     .search_hybrid(black_box(query_text), black_box(&query_vec), 10, None)

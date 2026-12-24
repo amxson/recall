@@ -10,7 +10,7 @@ import type {
   SearchResponse,
 } from "../shared/types";
 import { normalizeUrlToDocId } from "../shared/url";
-import { chunkText, EMBEDDING_DIM, ensureWasmReady, RecallEngine } from "../shared/wasm";
+import { chunkText, EMBEDDING_DIM, embeddingTexts, ensureWasmReady, RecallEngine } from "../shared/wasm";
 import {
   clearSnapshot,
   loadSnapshot,
@@ -231,7 +231,7 @@ export class OffscreenRuntime {
     });
 
     // Phase 2: Compute dense embeddings without holding the write lock, then upgrade atomically.
-    const textsToEmbed = phase1.chunks.map((c) => (c.heading ? `${c.heading}\n${c.text}` : c.text));
+    const textsToEmbed = embeddingTexts(title, phase1.chunks);
     let embedResult: BatchEmbedResult;
     try {
       // Single-passage batches avoid padding waste on 1-thread WASM and keep mid-index search/status responsive.

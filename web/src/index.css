@@ -183,6 +183,39 @@ code {
   background: var(--accent-soft);
 }
 
+.index-progress-wrap {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.index-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+
+.index-progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.index-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.16s ease-out;
+}
+
+.chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* Editorial flat search workspace — zero nested bubbly cards */
 .search-card {
   border-bottom: 1px solid var(--rule-strong);
@@ -629,4 +662,9 @@ th {
 .case-note {
   font-size: 12.5px;
   color: var(--ink-dim);
+}
+
+.bench-intro a {
+  color: inherit;
+  text-decoration: underline;
 }

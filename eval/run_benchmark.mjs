@@ -1,17 +1,18 @@
 /**
  * Reproducible retrieval evaluation harness for Recall.
  *
- * Evaluates BM25, brute-force cosine vector search, and Hybrid RRF (k=60)
+ * Evaluates BM25, brute-force cosine vector search, Reciprocal Rank Fusion (k=60),
+ * and the weighted score fusion that Recall ships as Hybrid,
  * across three chunking strategies (fixed, heading, sentence) on the frozen
  * 40-doc FastAPI v0.165.0 corpus and 50 hand-written queries in eval/queries.jsonl.
  *
  * Usage:
- *   node eval/run_benchmark.mjs
+ *   node eval/run_benchmark.mjs [--queries eval/queries.jsonl]
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus, platform, arch } from "node:os";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -21,14 +22,15 @@ const extDir = resolve(repoRoot, "extension");
 const { env, pipeline } = await import(
   pathToFileURL(resolve(extDir, "node_modules", "@huggingface", "transformers", "dist", "transformers.node.mjs")).href
 );
-const { initSync, WasmRecallIndex, chunk_text_json } = await import(
+const { initSync, WasmRecallIndex, chunk_text_json, embedding_texts_json } = await import(
   pathToFileURL(resolve(extDir, "src", "wasm", "recall_wasm.js")).href
 );
 
 const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
 const STRATEGIES = ["fixed", "heading", "sentence"];
-const METHODS = ["bm25", "vector", "hybrid"];
+const METHODS = ["bm25", "vector", "rrf", "hybrid"];
 const RRF_K = 60;
+const KEYWORD_WEIGHT = 0.5;
 
 function percentile(values, p) {
   const sorted = [...values].sort((a, b) => a - b);
@@ -68,12 +70,29 @@ function round(n, digits = 4) {
   return Math.round(n * factor) / factor;
 }
 
+function parseArgs(argv) {
+  let queriesPath = resolve(__dirname, "queries.jsonl");
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--queries" && argv[i + 1]) {
+      queriesPath = resolve(process.cwd(), argv[i + 1]);
+      i++;
+    } else if (argv[i].startsWith("--queries=")) {
+      queriesPath = resolve(process.cwd(), argv[i].slice("--queries=".length));
+    }
+  }
+  const stem = basename(queriesPath).replace(/\.jsonl$/i, "");
+  const setName = stem.startsWith("queries.") ? stem.slice("queries.".length) : stem;
+  const isDefaultSet = resolve(queriesPath) === resolve(__dirname, "queries.jsonl");
+  return { queriesPath, setName, isDefaultSet };
+}
+
 async function main() {
+  const { queriesPath, setName, isDefaultSet } = parseArgs(process.argv.slice(2));
   const wasmBytes = readFileSync(resolve(extDir, "src", "wasm", "recall_wasm_bg.wasm"));
   initSync({ module: wasmBytes });
 
   const manifest = JSON.parse(readFileSync(resolve(__dirname, "corpus_manifest.json"), "utf8"));
-  const queries = readFileSync(resolve(__dirname, "queries.jsonl"), "utf8")
+  const queries = readFileSync(queriesPath, "utf8")
     .split(/\r?\n/)
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line));
@@ -119,7 +138,7 @@ async function main() {
       const doc = docs[dIdx];
       const chunksJson = chunk_text_json(doc.markdown, strategy);
       const chunks = JSON.parse(chunksJson);
-      const texts = chunks.map((c) => (c.heading ? `${c.heading}\n${c.text}` : c.text));
+      const texts = JSON.parse(embedding_texts_json(doc.title, chunksJson));
       const flat = new Float32Array(chunks.length * 384);
 
       for (let i = 0; i < texts.length; i += 16) {
@@ -138,7 +157,7 @@ async function main() {
       `Indexed ${stats.document_count} docs -> ${totalChunks} chunks in ${(indexBuildMs / 1000).toFixed(1)}s`
     );
 
-    if (strategy === "heading") {
+    if (strategy === "heading" && isDefaultSet) {
       // Save pre-indexed heading snapshot + sample preset query vectors for the public web demo
       const snapshotJson = index.to_json();
       writeFileSync(resolve(cacheDir, "fastapi-heading-snapshot.json"), snapshotJson, "utf8");
@@ -171,7 +190,8 @@ async function main() {
       for (let w = 0; w < 5; w++) {
         if (method === "bm25") index.search_keyword_json(queries[w].query, 20);
         else if (method === "vector") index.search_semantic_json(queryVectors[w], 20);
-        else index.search_hybrid_json(queries[w].query, queryVectors[w], 20, RRF_K);
+        else if (method === "rrf") index.search_rrf_json(queries[w].query, queryVectors[w], 20, RRF_K);
+        else index.search_hybrid_json(queries[w].query, queryVectors[w], 20, KEYWORD_WEIGHT);
       }
 
       const latencies = [];
@@ -187,8 +207,10 @@ async function main() {
             raw = index.search_keyword_json(q.query, 25);
           } else if (method === "vector") {
             raw = index.search_semantic_json(queryVectors[qi], 25);
+          } else if (method === "rrf") {
+            raw = index.search_rrf_json(q.query, queryVectors[qi], 25, RRF_K);
           } else {
-            raw = index.search_hybrid_json(q.query, queryVectors[qi], 25, RRF_K);
+            raw = index.search_hybrid_json(q.query, queryVectors[qi], 25, KEYWORD_WEIGHT);
           }
           const elapsed = performance.now() - t0;
           latencies.push(elapsed);
@@ -222,10 +244,11 @@ async function main() {
       }
 
       const avg = (fn) => perQuery.reduce((acc, r) => acc + fn(r), 0) / perQuery.length;
-      const categories = ["exact", "conceptual", "mixed", "hard"];
+      const categories = [...new Set(queries.map((q) => q.category))];
       const byCategory = {};
       for (const cat of categories) {
         const subset = perQuery.filter((r) => r.category === cat);
+        if (subset.length === 0) continue;
         byCategory[cat] = {
           count: subset.length,
           recall_at_1: round(subset.reduce((a, r) => a + (r.hit_at_1 ? 1 : 0), 0) / subset.length),
@@ -338,18 +361,20 @@ async function main() {
       total_words: manifest.total_words,
     },
     queries: {
+      set: setName,
       count: queries.length,
-      categories: {
-        exact: queries.filter((q) => q.category === "exact").length,
-        conceptual: queries.filter((q) => q.category === "conceptual").length,
-        mixed: queries.filter((q) => q.category === "mixed").length,
-        hard: queries.filter((q) => q.category === "hard").length,
-      },
+      categories: Object.fromEntries(
+        [...new Set(queries.map((q) => q.category))].map((cat) => [
+          cat,
+          queries.filter((q) => q.category === cat).length,
+        ])
+      ),
     },
     environment: {
       model: MODEL_ID,
       dtype: "q8",
       rrf_k: RRF_K,
+      keyword_weight: KEYWORD_WEIGHT,
       node: process.version,
       platform: `${platform()}-${arch()}`,
       cpu: cpus()[0]?.model ?? "unknown",
@@ -362,9 +387,13 @@ async function main() {
     runs,
   };
 
-  const outPath = resolve(resultsDir, "benchmark_results.json");
-  writeFileSync(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
-  console.log(`\nWrote benchmark results -> ${outPath}`);
+  const setOutPath = resolve(resultsDir, `benchmark_results.${setName}.json`);
+  writeFileSync(setOutPath, JSON.stringify(output, null, 2) + "\n", "utf8");
+  console.log(`\nWrote benchmark results -> ${setOutPath}`);
+  if (isDefaultSet) {
+    const legacyOutPath = resolve(resultsDir, "benchmark_results.json");
+    writeFileSync(legacyOutPath, JSON.stringify(output, null, 2) + "\n", "utf8");
+  }
 }
 
 main().catch((err) => {

@@ -8,14 +8,73 @@ type ActiveTab = "playground" | "benchmarks";
 const REPO_URL = "https://github.com/amxson/recall";
 const CHROME_WEB_STORE_URL = "https://chromewebstore.google.com/detail/recall/hgfalkafpdgjdnkijabmboagnlagomjj";
 
+interface PresetPreview {
+  id: string;
+  category: string;
+  query: string;
+  expected_docs: string[];
+}
+
+const INITIAL_PRESETS: PresetPreview[] = [
+  {
+    id: "q01",
+    category: "exact",
+    query: "jsonable_encoder convert pydantic model to json compatible dict",
+    expected_docs: ["encoder"],
+  },
+  {
+    id: "q02",
+    category: "exact",
+    query: "CORSMiddleware allow_origins allow_credentials",
+    expected_docs: ["cors"],
+  },
+  {
+    id: "q07",
+    category: "exact",
+    query: "ServerSentEvent Last-Event-ID resume stream",
+    expected_docs: ["server-sent-events"],
+  },
+  {
+    id: "q14",
+    category: "conceptual",
+    query: "run slow cleanup work like sending an email after already returning the response",
+    expected_docs: ["background-tasks"],
+  },
+  {
+    id: "q15",
+    category: "conceptual",
+    query: "stop browser blocking frontend requests to backend on another port or domain",
+    expected_docs: ["cors"],
+  },
+  {
+    id: "q16",
+    category: "conceptual",
+    query: "strip sensitive fields like password before sending object back to client",
+    expected_docs: ["response-model"],
+  },
+  {
+    id: "q19",
+    category: "conceptual",
+    query: "update only the fields the user actually sent without wiping existing ones",
+    expected_docs: ["body-updates"],
+  },
+  {
+    id: "q24",
+    category: "conceptual",
+    query: "serve compiled react single page app with fallback to index page for unknown routes",
+    expected_docs: ["frontend"],
+  },
+];
+
 export default function App() {
   const [tab, setTab] = useState<ActiveTab>(() =>
     window.location.hash === "#benchmarks" ? "benchmarks" : "playground"
   );
   const [handle, setHandle] = useState<DemoEngineHandle | null>(null);
+  const [loadProgress, setLoadProgress] = useState<number>(8);
   const [bootError, setBootError] = useState<string | null>(null);
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(INITIAL_PRESETS[3].query);
   const [mode, setMode] = useState<SearchMode>("hybrid");
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [latency, setLatency] = useState<{
@@ -31,19 +90,15 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    loadDemoEngine()
+    loadDemoEngine((pct) => {
+      if (active) setLoadProgress(pct);
+    })
       .then((loaded) => {
         if (!active) {
           loaded.index.free();
           return;
         }
         setHandle(loaded);
-        // Pre-run a crisp conceptual memory query so visitors immediately see hybrid retrieval
-        const initial =
-          loaded.presets.find((p) => p.id === "q14") ?? loaded.presets[0];
-        if (initial) {
-          setQuery(initial.query);
-        }
       })
       .catch((err) => {
         if (active) {
@@ -93,12 +148,17 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [handle, query, mode]);
 
+  const visiblePresets: PresetPreview[] = useMemo(
+    () => (handle ? handle.presets.slice(0, 8) : INITIAL_PRESETS),
+    [handle]
+  );
+
   const activePreset = useMemo(
     () =>
-      handle?.presets.find(
+      visiblePresets.find(
         (p) => p.query.trim().toLowerCase() === query.trim().toLowerCase()
       ) ?? null,
-    [handle, query]
+    [visiblePresets, query]
   );
 
   const switchTab = (next: ActiveTab) => {
@@ -114,7 +174,7 @@ export default function App() {
             <div className="brand-row">
               <span className="dot" aria-hidden="true" />
               <span className="brand-name">Recall</span>
-              <span className="version-tag">Rust → WASM · v0.1</span>
+              <span className="version-tag">Rust → WASM · v0.2</span>
             </div>
             <p className="brand-sub">
               Search a built-in collection of 40 FastAPI docs. Add Recall to Chrome to save and search your own pages.
@@ -171,10 +231,18 @@ export default function App() {
         )}
 
         {!handle && !bootError && (
-          <div className="banner">Initializing Rust WebAssembly index and 40-doc FastAPI snapshot…</div>
+          <div className="index-progress-wrap" role="status" aria-live="polite">
+            <div className="index-progress-head">
+              <span>Loading 430 passages…</span>
+              <span>{loadProgress}%</span>
+            </div>
+            <div className="index-progress-track">
+              <div className="index-progress-fill" style={{ width: `${loadProgress}%` }} />
+            </div>
+          </div>
         )}
 
-        {handle && tab === "playground" && (
+        {tab === "playground" && (
           <section className="playground">
             <div className="search-card">
               <div className="input-row">
@@ -194,7 +262,7 @@ export default function App() {
                       className={mode === m ? "mode-pill active" : "mode-pill"}
                       onClick={() => setMode(m)}
                     >
-                      {m === "hybrid" ? "Hybrid (RRF)" : m === "keyword" ? "BM25" : "Vector"}
+                      {m === "hybrid" ? "Hybrid" : m === "keyword" ? "BM25" : "Vector"}
                     </button>
                   ))}
                 </div>
@@ -203,11 +271,12 @@ export default function App() {
               <div className="preset-strip">
                 <span className="preset-label">Try a memory query:</span>
                 <div className="preset-chips">
-                  {handle.presets.slice(0, 8).map((p) => (
+                  {visiblePresets.map((p) => (
                     <button
                       key={p.id}
                       type="button"
                       className={activePreset?.id === p.id ? "chip active" : "chip"}
+                      disabled={!handle}
                       onClick={() => setQuery(p.query)}
                       title={`Category: ${p.category} | Expected: ${p.expected_docs.join(", ")}`}
                     >
@@ -282,7 +351,7 @@ export default function App() {
                         )}
                         <span className="pill score">
                           {mode === "hybrid"
-                            ? `RRF ${hit.score.toFixed(4)}`
+                            ? `Hybrid ${hit.score.toFixed(3)}`
                             : hit.score.toFixed(3)}
                         </span>
                       </div>
@@ -312,15 +381,29 @@ export default function App() {
                   {handle.benchmarks.corpus.tag} docs
                 </strong>{" "}
                 ({handle.benchmarks.corpus.total_words.toLocaleString()} words) using{" "}
-                <strong>{handle.benchmarks.queries.count} queries</strong> authored before running
-                any ranking code ({handle.benchmarks.environment.model},{" "}
-                {handle.benchmarks.environment.dtype}, RRF k={handle.benchmarks.environment.rrf_k}).
+                <strong>{handle.benchmarks.queries.count} queries</strong> written for this
+                project ({handle.benchmarks.environment.model},{" "}
+                {handle.benchmarks.environment.dtype}). Hybrid is what Recall ships. RRF (k=
+                {handle.benchmarks.environment.rrf_k}) is the older method, kept as a baseline.
+              </p>
+              <p>
+                Real questions are harder. On 40 titles from FastAPI&rsquo;s GitHub Discussions,
+                hybrid with heading chunks puts the right page first 70.0% of the time and BM25
+                75.0%.{" "}
+                <a
+                  href="https://github.com/amxson/recall#held-out-questions"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  See the held-out results
+                </a>
+                .
               </p>
             </div>
 
             <div className="card-block">
               <div className="block-head">
-                <h3>All 9 Configurations (Method × Chunker)</h3>
+                <h3>All 12 Configurations (Method × Chunker)</h3>
                 <span className="mono-note">
                   Host: {handle.benchmarks.environment.cpu} · {handle.benchmarks.environment.node}
                 </span>
@@ -377,14 +460,12 @@ export default function App() {
 
             <div className="two-col">
               <div className="card-block">
-                <h3>Key Surprising Finding: Fixed vs. Heading Chunking</h3>
+                <h3>Fixed vs. Heading Chunks</h3>
                 <p className="prose">
-                  Fixed-size 140-word windows (<code>298</code> chunks) beat heading-aware (
-                  <code>430</code> chunks, MRR <code>0.970</code> vs <code>0.937</code>) and
-                  sentence-window (<code>690</code> chunks, <code>0.903</code>). FastAPI docs have
-                  many short 1–2 sentence sub-headings that leave MiniLM context-starved, whereas
-                  heading-aware trades ~0.03 MRR for cleaner section titles when jumping back to a
-                  page in the extension.
+                  Fixed 140-word chunks rank slightly better (MRR <code>0.990</code>) than
+                  heading-aware ones (<code>0.970</code>) and sentence windows (<code>0.947</code>),
+                  because many FastAPI sections are only a sentence or two long. Recall still uses
+                  heading chunks, since they give cleaner section titles to jump back to.
                 </p>
                 <div className="h2h-stats">
                   <div className="stat-box">
@@ -410,8 +491,8 @@ export default function App() {
                 <h3>Native Rust Scaling (criterion, 384d)</h3>
                 <p className="prose">
                   Why brute-force contiguous cosine instead of HNSW: even at 5,000 passages (~500
-                  saved docs), exact dot-product + BM25 + RRF runs under 4 ms with zero graph
-                  index overhead.
+                  saved docs), exact dot product, BM25 and score fusion take about 2 ms with no graph
+                  index to maintain.
                 </p>
                 <table>
                   <thead>
@@ -419,7 +500,7 @@ export default function App() {
                       <th>Passages</th>
                       <th className="num">BM25</th>
                       <th className="num">Cosine 384d</th>
-                      <th className="num">Hybrid RRF</th>
+                      <th className="num">Hybrid</th>
                     </tr>
                   </thead>
                   <tbody>

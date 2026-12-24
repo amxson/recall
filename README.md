@@ -17,7 +17,7 @@ Browser history only matches page titles and URLs. Bookmarks pile up without sea
 Recall indexes saved passages locally and combines:
 - **BM25** for exact identifiers, flags, error codes, and technical terms
 - **Brute-force L2-normalized cosine similarity** over dense embeddings for paraphrased or conceptual queries
-- **Reciprocal Rank Fusion (RRF, `k = 60`)** to merge both rankings without tuning fragile score weights
+- **Weighted score fusion** that scales both scores to 0–1 and adds them with equal weight, so a clear winner in one list stays on top
 
 Brute-force cosine is intentional here: for a personal reading index of a few thousand passages, a contiguous `f32` dot product is fast, deterministic, easy to serialize into IndexedDB, and avoids the memory and deletion overhead of an approximate graph index (HNSW).
 
@@ -25,37 +25,83 @@ Brute-force cosine is intentional here: for a personal reading index of a few th
 
 ```text
 crates/
-  recall-core/   # Tokenizer, chunkers, BM25, cosine vector store, RRF fusion, snapshots
+  recall-core/   # Tokenizer, chunkers, BM25, cosine vector store, score fusion, snapshots
   recall-cli/    # Native terminal indexer and search runner for local testing & eval
   recall-wasm/   # wasm-bindgen bindings compiled via wasm-pack for Chrome & web demo
-eval/            # Frozen docs corpus manifest, hand-written queries, and benchmark runner
+eval/            # Frozen docs corpus manifest, queries, and benchmark runner
 extension/       # Chrome MV3 extension (activeTab save, offscreen WASM + embeddings, IndexedDB)
 web/             # Public zero-install demo with pre-indexed corpus and benchmark views
 ```
+
+`web/src/wasm/` holds a committed `wasm-pack` build so the web demo deploys without a Rust toolchain.
 
 ## Benchmarks
 
 ![Recall benchmark view with retrieval quality, search latency, and failure analysis](docs/screenshots/recall-benchmarks.png)
 
-*The benchmark view compares retrieval methods and chunking strategies on the same 50 queries. The latency columns measure retrieval, and query embedding time is tracked separately in the demo.*
+*The benchmark view compares retrieval methods and chunking strategies on the original 50 queries. The latency columns measure retrieval, and query embedding time is tracked separately in the demo.*
 
-Measured against a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) using 50 pre-written queries committed in [eval/queries.jsonl](eval/queries.jsonl) prior to running [eval/run_benchmark.mjs](eval/run_benchmark.mjs) (`Xenova/all-MiniLM-L6-v2` `q8`, `recall-wasm`, Intel i7-1165G7, Node v26.13):
+Measured on a frozen snapshot of 40 FastAPI tutorial docs (`v0.165.0`, 32,824 words) with `Xenova/all-MiniLM-L6-v2` (`q8`) and `recall-wasm` on an Intel Xeon at 2.10 GHz, Node v22.24. **Hybrid** is what Recall ships. **RRF** is Reciprocal Rank Fusion (`k = 60`), which Recall used before and which stays in the benchmark as a baseline.
+
+There are three query sets, and they do different jobs:
+
+| Set | Questions | Used for |
+| --- | ---: | --- |
+| [Held-out](eval/queries.heldout.jsonl) | 40 titles from FastAPI GitHub Discussions | Final check only, never for tuning |
+| [Tuning](eval/queries.tuning.jsonl) | 134 titles from Stack Overflow | Choosing how to combine the scores |
+| [Original](eval/queries.jsonl) | 50 written for this project | Regression check |
+
+### Held-out questions
+
+| Method | Chunker (chunks) | R@1 | R@5 | MRR@10 | NDCG@10 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BM25 | Fixed (298) | 77.5% | 100.0% | 0.851 | 0.882 |
+| Vector | Fixed (298) | 57.5% | 90.0% | 0.714 | 0.772 |
+| RRF | Fixed (298) | 65.0% | 95.0% | 0.787 | 0.841 |
+| **Hybrid** | Fixed (298) | 67.5% | 97.5% | 0.813 | 0.862 |
+| BM25 | Heading (430) | 75.0% | 95.0% | 0.823 | 0.856 |
+| Vector | Heading (430) | 65.0% | 90.0% | 0.760 | 0.819 |
+| RRF | Heading (430) | 67.5% | 90.0% | 0.790 | 0.842 |
+| **Hybrid** | Heading (430) | 70.0% | 90.0% | 0.795 | 0.845 |
+| BM25 | Sentence (690) | 67.5% | 97.5% | 0.801 | 0.841 |
+| Vector | Sentence (690) | 62.5% | 90.0% | 0.735 | 0.793 |
+| RRF | Sentence (690) | 75.0% | 97.5% | 0.833 | 0.875 |
+| **Hybrid** | Sentence (690) | 75.0% | 97.5% | 0.835 | 0.875 |
+
+- With heading chunks, which the demo and the extension use, hybrid went from 62.5% to 70.0% R@1 and from 0.751 to 0.795 MRR compared with the previous release. R@5 slipped from 92.5% to 90.0%, which is one question.
+- BM25 still beats hybrid here with fixed and heading chunks. Many of these titles name the exact API, which suits keyword search, and BM25 gained from the page titles too.
+- With 40 questions, one answer moves R@1 by 2.5 points, so small gaps between rows mean little.
+- The question-to-page labels were made with an AI assistant, not by hand. [eval/README.md](eval/README.md#held-out-real-user-query-set-evalqueriesheldoutjsonl) explains how questions were picked.
+
+### What changed, and how it was chosen
+
+1. **Scores instead of ranks.** RRF only sees positions, so a passage in the middle of both lists could overtake a clear winner in one. Hybrid now divides BM25 by its best score, stretches cosine over the top 100 candidates, and averages the two.
+2. **Page titles in every passage.** A section called "Recap" says little on its own. BM25 and the embedding model now read the page title and section heading along with the text.
+
+Both were picked on the tuning set, where hybrid with heading chunks went from 52.2% to 65.7% R@1 and from 0.676 to 0.750 MRR. The 50/50 weight is a plain default, not a fitted value. The held-out set was run once, after the design was fixed.
+
+### Original 50 queries
 
 | Method | Chunker (chunks) | R@1 | R@5 | MRR@10 | NDCG@10 | p50 (ms) | p95 (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BM25 | Fixed (298) | 80.0% | 100.0% | 0.893 | 0.921 | 0.134 | 0.345 |
-| Vector | Fixed (298) | 90.0% | 100.0% | 0.942 | 0.957 | 0.225 | 0.325 |
-| **Hybrid (RRF)** | **Fixed (298)** | **94.0%** | **100.0%** | **0.970** | **0.978** | **0.282** | **0.437** |
-| BM25 | Heading (430) | 78.0% | 100.0% | 0.872 | 0.905 | 0.118 | 0.180 |
-| Vector | Heading (430) | 82.0% | 100.0% | 0.891 | 0.918 | 0.315 | 0.608 |
-| **Hybrid (RRF)** | **Heading (430)** | **88.0%** | **100.0%** | **0.937** | **0.953** | **0.368** | **0.717** |
-| BM25 | Sentence (690) | 80.0% | 100.0% | 0.882 | 0.912 | 0.177 | 0.270 |
-| Vector | Sentence (690) | 78.0% | 98.0% | 0.859 | 0.889 | 0.507 | 0.703 |
-| **Hybrid (RRF)** | **Sentence (690)** | **84.0%** | **100.0%** | **0.903** | **0.928** | **0.536** | **0.734** |
+| BM25 | Fixed (298) | 82.0% | 100.0% | 0.903 | 0.928 | 0.150 | 0.228 |
+| Vector | Fixed (298) | 90.0% | 100.0% | 0.945 | 0.959 | 0.236 | 0.278 |
+| RRF | Fixed (298) | 92.0% | 100.0% | 0.960 | 0.971 | 0.295 | 0.346 |
+| **Hybrid** | Fixed (298) | 98.0% | 100.0% | 0.990 | 0.993 | 0.293 | 0.367 |
+| BM25 | Heading (430) | 82.0% | 100.0% | 0.892 | 0.919 | 0.126 | 0.158 |
+| Vector | Heading (430) | 82.0% | 98.0% | 0.895 | 0.921 | 0.276 | 0.309 |
+| RRF | Heading (430) | 84.0% | 100.0% | 0.920 | 0.941 | 0.338 | 0.377 |
+| **Hybrid** | Heading (430) | 94.0% | 100.0% | 0.970 | 0.978 | 0.334 | 0.366 |
+| BM25 | Sentence (690) | 84.0% | 100.0% | 0.902 | 0.927 | 0.146 | 0.194 |
+| Vector | Sentence (690) | 80.0% | 98.0% | 0.883 | 0.908 | 0.382 | 0.426 |
+| RRF | Sentence (690) | 84.0% | 100.0% | 0.910 | 0.933 | 0.450 | 0.497 |
+| **Hybrid** | Sentence (690) | 90.0% | 100.0% | 0.947 | 0.961 | 0.459 | 0.536 |
 
-- **Native Rust scaling (`criterion`, 384-dim):** Hybrid RRF runs in `0.53 ms` at 500 passages, `1.77 ms` at 2,000 passages, and `3.93 ms` at 5,000 passages.
-- **Key surprise:** Fixed-size 140w chunking beat heading-aware (`MRR 0.970` vs `0.937`) because FastAPI docs contain many 1–2 sentence sub-sections that starve MiniLM of context; heading-aware trades ~0.03 MRR for cleaner jump-back section titles.
-- See [docs/benchmarks.md](docs/benchmarks.md) for per-category scores, concrete failure cases (including queries where Hybrid lost to BM25 or Vector), and raw JSON artifacts.
+These queries were written for this project, so they are easier than questions from strangers.
+
+- **Native Rust scaling (`criterion`, 384-dim):** hybrid search takes `0.20 ms` at 500 passages, `0.80 ms` at 2,000 and `2.02 ms` at 5,000.
+- **Chunking:** fixed 140-word chunks still rank a little better than heading-aware ones (`MRR 0.990` vs `0.970`). Recall uses heading chunks because they give cleaner section titles to jump back to.
+- See [docs/benchmarks.md](docs/benchmarks.md) for per-category scores, failure cases and raw results.
 
 ## Save, search, and jump back
 
@@ -102,8 +148,11 @@ cd extension && npm run build && npm run typecheck && npm test
 cd web && npm ci --ignore-scripts && npm run dev
 ```
 
-## Limitations (v0.1 scope)
+## Limitations (v0.2 scope)
 
+- On questions that name an exact API, **Keyword** mode can rank better than **Hybrid**.
+- Pages saved before v0.2 keep their old index entries. Save a page again to include its title in search.
 - Click-to-save only (`activeTab`); does not passively scrape browsing history.
-- Focused on readable documentation pages and articles; PDFs, login-walled apps, and heavy canvas SPAs are out of scope for v0.1.
+- Focused on readable documentation pages and articles; PDFs, login-walled apps, and heavy canvas SPAs are out of scope for now.
 - Brute-force cosine targets personal reading scale (up to ~10k–20k passages), not web-scale corpora.
+- **Next:** int8 vector quantization and an optional HNSW index above ~20k passages.
